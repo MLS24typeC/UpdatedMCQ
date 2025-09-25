@@ -1,0 +1,8054 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TIANNA — CBT Mock Exam (MLS First Professional)</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--success:#10b981}
+    body{font-family:Inter,system-ui,Segoe UI,Arial;background:linear-gradient(180deg,#031024 0%, #071827 100%);color:#e6eef6;margin:0;padding:24px}
+    .wrap{max-width:980px;margin:0 auto}
+    header{display:flex;align-items:center;gap:16px}
+    header h1{margin:0;font-size:20px}
+    .card{background:rgba(255,255,255,0.03);border-radius:12px;padding:18px;margin-top:18px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .meta{display:flex;gap:12px;flex-wrap:wrap}
+    .meta div{background:rgba(255,255,255,0.02);padding:6px 10px;border-radius:8px;color:var(--muted);font-size:13px}
+    .question-area{margin-top:14px}
+    .qtext{font-weight:600}
+    .opts{margin-top:10px;display:grid;gap:8px}
+    .opt{background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;cursor:pointer}
+    .opt.selected{outline:2px solid rgba(6,182,212,0.12);background:linear-gradient(90deg,rgba(6,182,212,0.06),transparent)}
+    .controls{display:flex;gap:8px;align-items:center;margin-top:12px}
+    button{background:var(--accent);border:none;padding:10px 12px;border-radius:8px;color:#021124;cursor:pointer;font-weight:700}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+    .nav button{padding:8px 10px;border-radius:8px}
+    .timer{font-weight:800;color:var(--accent)}
+    .status{display:flex;gap:8px;flex-wrap:wrap}
+    .small{font-size:13px;color:var(--muted)}
+    .results{margin-top:14px}
+    .correct{color:var(--success);font-weight:700}
+    .incorrect{color:#ef4444;font-weight:700}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+    .badge{background:rgba(255,255,255,0.02);padding:6px 8px;border-radius:6px}
+  
+.review-correct{color:green;font-weight:700}
+.review-wrong{color:red;font-weight:700}
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div style="width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:800;color:#021124">TI</div>
+      <div>
+        <h1>TIANNA — CBT Mock Exam (MLS First Professional)</h1>
+        <div class="small">Questions sourced from the uploaded TIANNA MCQ bank.</div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="meta">
+        <div class="badge">Questions: <span id="totalQs">0</span></div>
+        <div class="badge">Time limit: <span id="timeLimit">30:00</span></div>
+        <div class="badge">Mode: <span id="mode">Practice</span></div>
+        <div style="margin-left:auto" class="timer">Time left: <span id="timer">--:--</span></div>
+      </div>
+
+      <div class="question-area" id="qarea"></div>
+
+      <div class="controls">
+        <button id="prevBtn" class="ghost">Previous</button>
+        <button id="nextBtn" class="ghost">Next</button>
+        <button id="markBtn" class="ghost">Mark for review</button>
+        <button id="submitBtn" style="margin-left:auto;">Submit & Grade</button>
+      </div>
+
+      <div class="nav" id="navigator"></div>
+
+      <div class="results" id="results" style="display:none"></div>
+    </section>
+
+    <footer>
+      <div>Export: <button id="exportReport" class="ghost">Download report (CSV)</button></div>
+      <div style="margin-top:8px">This file contains questions parsed from your uploaded PDF. Some items required automated cleanup; please review flagged items after running an attempt.</div>
+    </footer>
+  </div>
+
+<script>
+// ===== Parsed questions embedded below =====
+const QUESTION_POOL = [
+  {
+    "orig_num": 1,
+    "q": "Which of the following best describes Packed Cell Volume (PCV)?",
+    "opts": [
+      "The total volume of all formed elements in blood",
+      "The percentage of red blood cells in a given volume of whole blood",
+      "The absolute number of erythrocytes in a microliter of blood",
+      "The amount of hemoglobin per 100 mL of blood"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 2,
+    "q": "Which of the following conditions is most likely to cause an increased PCV?",
+    "opts": [
+      "Anemia",
+      "Leukemia",
+      "Polycythemia vera",
+      "Dehydration"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 3,
+    "q": "Which anticoagulant is most appropriate for PCV determination in a capillary tube?",
+    "opts": [
+      "Heparin",
+      "EDTA",
+      "Sodium citrate",
+      "Oxalate"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 4,
+    "q": "Which of the following is a bacterial shape characterized by a spiral or corkscrew appearance?",
+    "opts": [
+      "‎Spirillum",
+      "‎Vibrio",
+      "‎Coccus",
+      "‎Bacillus"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 5,
+    "q": "Which of the following would falsely elevate PCV values?",
+    "opts": [
+      "Incomplete sealing of capillary tube",
+      "Excessive anticoagulant",
+      "Dehydration",
+      "Hemolysis"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 6,
+    "q": "Why is PCV a useful parameter in clinical diagnosis?",
+    "opts": [
+      "It directly indicates hemoglobin levels",
+      "It measures white blood cell function",
+      "It assesses the oxygen-carrying capacity indirectly",
+      "It identifies platelet disorders"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 7,
+    "q": "In newborns, the PCV is typically:",
+    "opts": [
+      "Lower than adults",
+      "The same as in adults",
+      "Higher than in adults",
+      "Negligible"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 8,
+    "q": "Which of the following best explains why PCV may be falsely lowered in a poorly spun hematocrit test?",
+    "opts": [
+      "Hemolysis of red blood cells",
+      "Presence of abnormal hemoglobin",
+      "Incomplete packing of red cells",
+      "Clot formation in the sample"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 9,
+    "q": "A critically low PCV can lead to which of the following complications if left untreated?",
+    "opts": [
+      "Thrombocytosis",
+      "Cerebral hypoxia",
+      "Hyperkalemia",
+      "Metabolic alkalosis"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 10,
+    "q": "Which of the following is most likely to decrease PCV in acute blood loss before fluid replacement?",
+    "opts": [
+      "Plasma dilution",
+      "Erythrocyte lysis",
+      "Vasoconstriction",
+      "No immediate change"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 11,
+    "q": "In a centrifuged capillary tube, which layer is used to estimate PCV?",
+    "opts": [
+      "Total length of the blood column",
+      "Length of plasma",
+      "Length of red blood cells",
+      "Length of the buffy coat"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 12,
+    "q": "When interpreting PCV, what additional parameter is most helpful to assess red cell morphology?",
+    "opts": [
+      "White blood cell count",
+      "Mean corpuscular volume (MCV)",
+      "Platelet count",
+      "Prothrombin time"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 13,
+    "q": "Which of the following formulas can be used to estimate hemoglobin from PCV in healthy individuals?",
+    "opts": [
+      "Hb (g/dL) = PCV ÷ 2",
+      "Hb (g/dL) = PCV ÷ 3",
+      "Hb (g/dL) = PCV × 3",
+      "Hb (g/dL) = PCV × 0.45"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 14,
+    "q": "In which of the following diseases is PCV typically reduced despite normal RBC count?",
+    "opts": [
+      "Sickle cell disease",
+      "Iron deficiency anemia",
+      "Thalassemia minor",
+      "Macrocytic anemia"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 15,
+    "q": "Which of the following is the best method to determine PCV during a blood transfusion reaction?",
+    "opts": [
+      "Automated hematology analyzer",
+      "Capillary microhematocrit",
+      "Manual hemocytometry",
+      "Arterial blood gas analysis"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 16,
+    "q": "A patient’s PCV is 30%. What can you infer about the patient’s likely hemoglobin concentration?",
+    "opts": [
+      "5 g/dL",
+      "7 g/dL",
+      "10 g/dL",
+      "13 g/dL"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 17,
+    "q": "In a laboratory setting, what is the significance of measuring PCV before centrifugation?",
+    "opts": [
+      "It helps calibrate the machine",
+      "It predicts MCV",
+      "It provides no value until after centrifugation",
+      "It ensures accurate anticoagulant-to-blood ratio"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 18,
+    "q": "Which of the following is true regarding the PCV of a person living at high altitude?",
+    "opts": [
+      "PCV is always normal due to adaptation",
+      "PCV is decreased to reduce blood viscosity",
+      "PCV is increased due to hypoxia-induced erythropoiesis",
+      "PCV is irrelevant to oxygen transport"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 19,
+    "q": "Which of the following parameters is not directly affected by PCV?",
+    "opts": [
+      "Blood viscosity",
+      "Blood pressure",
+      "Oxygen-carrying capacity",
+      "White blood cell differential count"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 20,
+    "q": "Which of the following lab errors would most likely cause a falsely elevated PCV in a microhematocrit test?",
+    "opts": [
+      "Underfilling the capillary tube",
+      "Leaving the capillary tube unsealed",
+      "Reading PCV after >24 hours of centrifugation",
+      "Including the buffy coat in the reading"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 21,
+    "q": "Which of the following best explains why PCV is higher in males than females?",
+    "opts": [
+      "Higher rate of RBC destruction in females",
+      "Menstrual blood loss",
+      "Effect of testosterone on erythropoiesis",
+      "Larger plasma volume in females"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 22,
+    "q": "Which of the following is an acceptable range for PCV in a term newborn?",
+    "opts": [
+      "25–35%",
+      "36–46%",
+      "44–64%",
+      "70–80%"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 23,
+    "q": "Which quality control measure is essential when using the microhematocrit method?",
+    "opts": [
+      "Using non-heparinized tubes",
+      "Using fresh samples without clots",
+      "Avoiding centrifugation",
+      "Collecting blood after 4 hours of fasting"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 24,
+    "q": "What will be the PCV if the red cell layer in a capillary tube is 22 mm and the total blood column is 50 mm?",
+    "opts": [
+      "22%",
+      "44%",
+      "50%",
+      "28%"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 25,
+    "q": "What is the primary purpose of a thin blood film in hematology?",
+    "opts": [
+      "To estimate hemoglobin concentration",
+      "To detect and classify blood parasites and cell morphology",
+      "To count platelets",
+      "To determine PCV"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 26,
+    "q": "What feature distinguishes a properly made thin blood film?",
+    "opts": [
+      "A circular spot of blood",
+      "A thick, uniformly dark smear",
+      "A tongue-shaped smear with a feathered edge",
+      "A square shape with blotchy edges"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 27,
+    "q": "What is the correct angle for spreading a thin blood film using a spreader slide?",
+    "opts": [
+      "15°",
+      "30°–45°",
+      "60°–75°",
+      "90°"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 28,
+    "q": "Which of the following is NOT an advantage of a thin blood film?",
+    "opts": [
+      "Detailed visualization of blood cell morphology",
+      "Identification of malaria species",
+      "Determination of hemoglobin concentration",
+      "Detection of hematological malignancies"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 29,
+    "q": "A well-prepared thin film should allow what characteristic of RBCs under the microscope?",
+    "opts": [
+      "Clumping and overlapping",
+      "Central pallor and smooth edges",
+      "Complete staining with no central pallor",
+      "Appearance of sickle shapes only"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 30,
+    "q": "Which of the following conditions can be best identified using a thin blood film?",
+    "opts": [
+      "Hypertension",
+      "Sickle cell anemia",
+      "Diabetes mellitus",
+      "Renal failure"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 31,
+    "q": "What effect does rapid drying of the blood film have on staining?",
+    "opts": [
+      "Causes hemolysis",
+      "Leads to even fixation and better staining",
+      "Prevents visualization of parasites",
+      "Distorts all white blood cells"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 32,
+    "q": "Why is methanol used before staining a thin blood film?",
+    "opts": [
+      "To break open red blood cells",
+      "To dehydrate the film",
+      "To fix and preserve cell structures",
+      "To enhance parasite staining only"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 33,
+    "q": "Which of the following artifacts may result from poor spreading technique in thin blood film preparation?",
+    "opts": [
+      "Clear parasite visibility",
+      "Even monolayer of cells",
+      "Crenated red blood cells",
+      "Enhanced basophilic staining"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 34,
+    "q": "A thin blood film reveals a high number of schistocytes. What does this suggest?",
+    "opts": [
+      "Malaria",
+      "Hemolytic anemia",
+      "Leukemia",
+      "Hypochromic anemia"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 35,
+    "q": "Which of the following statements is TRUE regarding thin and thick blood films?",
+    "opts": [
+      "Thick films are used for identifying red cell morphology",
+      "Thin films are better for quantifying parasitemia",
+      "Thick films require fixation before staining",
+      "Thin films are more sensitive for malaria screening."
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 36,
+    "q": "In thin blood films, hypersegmented neutrophils are typically associated with:",
+    "opts": [
+      "Iron deficiency anemia",
+      "Vitamin B12 or folate deficiency",
+      "Bacterial infection",
+      "Chronic renal failure"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 37,
+    "q": "Why is it important to prepare and stain thin blood films promptly?",
+    "opts": [
+      "To prevent red cell aggregation",
+      "To increase parasite replication",
+      "To prevent morphological distortion and autolysis",
+      "To allow thick film preparation"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 38,
+    "q": "What is the primary function of hemoglobin in the blood?",
+    "opts": [
+      "Transport of hormones",
+      "Transport of carbon dioxide only",
+      "Transport of oxygen",
+      "Clotting of blood"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 39,
+    "q": "Hemoglobin is composed of how many polypeptide chains?",
+    "opts": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 40,
+    "q": "Which metal ion is essential for hemoglobin to bind oxygen?",
+    "opts": [
+      "Magnesium",
+      "Calcium",
+      "Iron",
+      "Zinc"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 41,
+    "q": "Which form of hemoglobin is predominant in adults?",
+    "opts": [
+      "HbA",
+      "HbF",
+      "HbS",
+      "HbC"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 42,
+    "q": "Which of the following methods is most commonly used for hemoglobin estimation in clinical laboratories?",
+    "opts": [
+      "Tallquist method",
+      "Cyanmethemoglobin method",
+      "Sahli’s method",
+      "Specific gravity method"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 43,
+    "q": "In the cyanmethemoglobin method, hemoglobin is converted to:",
+    "opts": [
+      "Methemoglobin",
+      "Carboxyhemoglobin",
+      "Cyanmethemoglobin",
+      "Oxyhemoglobin"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 44,
+    "q": "What is the wavelength used in a colorimeter or spectrophotometer to read cyanmethemoglobin?",
+    "opts": [
+      "520 nm",
+      "540 nm",
+      "580 nm",
+      "600 nm"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 45,
+    "q": "Which reagent is used in the Sahli’s method for hemoglobin estimation?",
+    "opts": [
+      "Drabkin’s reagent",
+      "Hydrochloric acid",
+      "Sodium lauryl sulfate",
+      "Ammonium oxalate"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 46,
+    "q": "What is the major disadvantage of the Sahli’s method?",
+    "opts": [
+      "It is very expensive",
+      "It cannot detect low hemoglobin levels",
+      "Color matching is subjective",
+      "It uses radioactive substances"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 47,
+    "q": "Drabkin’s reagent contains all of the following EXCEPT:",
+    "opts": [
+      "Potassium cyanide",
+      "Potassium ferricyanide",
+      "Sodium bicarbonate",
+      "Sodium chloride"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 48,
+    "q": "Which method for hemoglobin estimation is safest and avoids the use of cyanide?",
+    "opts": [
+      "Cyanmethemoglobin method",
+      "Sahli’s method",
+      "Hematocrit method",
+      "Sodium lauryl sulfate (SLS) method"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 49,
+    "q": "The colorimeter used in hemoglobin estimation by the cyanmethemoglobin method should be calibrated using:",
+    "opts": [
+      "Tap water",
+      "Distilled water",
+      "Blank reagent",
+      "Normal saline"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 50,
+    "q": "Hemoglobin estimation is important in diagnosing all of the following EXCEPT:",
+    "opts": [
+      "Anemia",
+      "Polycythemia",
+      "Leukemia",
+      "Hemorrhage"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 51,
+    "q": "What is the function of potassium ferricyanide in Drabkin’s reagent?",
+    "opts": [
+      "Converts hemoglobin to oxyhemoglobin",
+      "Converts hemoglobin to methemoglobin",
+      "Converts methemoglobin to hemoglobin",
+      "Precipitates hemoglobin"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 52,
+    "q": "Hemoglobin concentration is expressed in which of the following units?",
+    "opts": [
+      "g/L",
+      "mg/dL",
+      "g/dL",
+      "IU/mL"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 53,
+    "q": "In pregnancy, hemoglobin estimation is especially important to monitor for:",
+    "opts": [
+      "Diabetes",
+      "Anemia",
+      "Hypertension",
+      "Dehydration"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 54,
+    "q": "What is the normal reference range of hemoglobin in adult males?",
+    "opts": [
+      "10–12 g/dL",
+      "12–14 g/dL",
+      "13–17 g/dL",
+      "15–20 g/dL"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 55,
+    "q": "Which of the following conditions would likely cause a falsely high hemoglobin estimation?",
+    "opts": [
+      "Hemolysis",
+      "Lipemia",
+      "Iron deficiency",
+      "Hydration"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 56,
+    "q": "Why is EDTA anticoagulated blood preferred for hemoglobin estimation?",
+    "opts": [
+      "It enhances hemoglobin release",
+      "It prevents hemoglobin oxidation",
+      "It preserves red blood cells without dilution",
+      "It reacts with hemoglobin"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 57,
+    "q": "Which hemoglobin derivative cannot be measured by the cyanmethemoglobin method?",
+    "opts": [
+      "Oxyhemoglobin",
+      "Carboxyhemoglobin",
+      "Methemoglobin",
+      "Sulfhemoglobin"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 58,
+    "q": "Which factor does not affect the accuracy of hemoglobin estimation?",
+    "opts": [
+      "Calibration of the instrument",
+      "Proper mixing of blood and reagent",
+      "Hematocrit value",
+      "Correct wavelength selection"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 59,
+    "q": "What is the purpose of using a blank in spectrophotometric hemoglobin estimation?",
+    "opts": [
+      "To calculate hematocrit",
+      "To adjust for light scattering by lipids",
+      "To zero the instrument",
+      "To clean the cuvette"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 60,
+    "q": "What is the advantage of using an automated analyzer for hemoglobin estimation?",
+    "opts": [
+      "It is cheaper",
+      "No reagents are needed",
+      "Increased speed and accuracy",
+      "Visual comparison is possible"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 61,
+    "q": "Hemoglobin estimation is particularly important in which of the following medical conditions?",
+    "opts": [
+      "Asthma",
+      "Diabetes",
+      "Chronic kidney disease",
+      "Appendicitis"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 62,
+    "q": "In the Sahli’s method, the acid hematin color is compared against:",
+    "opts": [
+      "A spectrophotometer",
+      "A standard color chart",
+      "A known copper solution",
+      "An optical filter"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 63,
+    "q": "Which of the following is not a physiological factor that can influence hemoglobin concentration?",
+    "opts": [
+      "Pregnancy",
+      "High altitude",
+      "Dehydration",
+      "Blood type"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 64,
+    "q": "Why is it important to mix the blood and reagent thoroughly during hemoglobin estimation?",
+    "opts": [
+      "To dilute the hemoglobin",
+      "To hemolyze white cells",
+      "To ensure full conversion and uniform color",
+      "To reduce viscosity"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 65,
+    "q": "A hemoglobin level below _______ g/dL in a pregnant woman is considered anemic (WHO criteria).",
+    "opts": [
+      "11.0",
+      "12.0",
+      "13.5",
+      "10.0"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 66,
+    "q": "What is the ideal time frame for examining a fresh stool sample for ova and parasites?",
+    "opts": [
+      "Within 24 hours",
+      "Within 12 hours",
+      "Within 30 minutes",
+      "After 1 hour"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 67,
+    "q": "Which of the following is not a reason for performing stool analysis?",
+    "opts": [
+      "Detecting intestinal parasites",
+      "Investigating gastrointestinal bleeding",
+      "Monitoring blood glucose levels",
+      "Diagnosing malabsorption syndromes"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 68,
+    "q": "What color of stool is typically associated with a high-fat content?",
+    "opts": [
+      "Black",
+      "Pale yellow or clay-colored",
+      "Green",
+      "Bright red"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 69,
+    "q": "Which of the following fixatives is most suitable for preserving protozoan trophozoites in stool samples?",
+    "opts": [
+      "10% Formalin",
+      "PVA (Polyvinyl Alcohol)",
+      "Ethanol",
+      "Normal saline"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 70,
+    "q": "Which of the following best describes a stool sample infected with Entamoeba histolytica?",
+    "opts": [
+      "Presence of cysts only",
+      "Trophozoites with ingested RBCs",
+      "Motile trophozoites with flagella",
+      "Cysts with bipolar plugs"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 71,
+    "q": "The concentration technique best used for the recovery of protozoan cysts and helminth ova is:",
+    "opts": [
+      "Flotation technique",
+      "Sedimentation technique",
+      "Direct wet mount",
+      "Modified Ziehl-Neelsen stain"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 72,
+    "q": "Which of the following organisms produces barrel-shaped eggs with a characteristic bile-stained appearance in stool?",
+    "opts": [
+      "Hookworm",
+      "Ascaris lumbricoides",
+      "Trichuris truchuria",
+      "Taenia spp."
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 73,
+    "q": "Which of these media is selective for Salmonella and Shigella in stool culture?",
+    "opts": [
+      "Blood agar",
+      "Chocolate agar",
+      "MacConkey agar",
+      "XLD agar"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 74,
+    "q": "Which of the following is true regarding the reporting of stool microscopy results?",
+    "opts": [
+      "Only positive findings are reported",
+      "Use of terms like “numerous” or “occasional” is discouraged",
+      "Report includes type and quantity of organisms seen",
+      "No need to differentiate between cysts and trophozoites"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 75,
+    "q": "The wet mount technique is best used for detecting which of the following?",
+    "opts": [
+      "Acid-fast oocysts",
+      "Parasite motility",
+      "Fat globules",
+      "Ova concentration"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 76,
+    "q": "A direct iodine mount is used in stool microscopy primarily to:",
+    "opts": [
+      "Kill bacteria",
+      "Enhance visibility of cyst nuclei",
+      "Detect motility",
+      "Perform concentration"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 77,
+    "q": "Which of the following is not part of a routine macroscopic stool examination?",
+    "opts": [
+      "Color",
+      "Consistency",
+      "pH",
+      "Odor"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 78,
+    "q": "Which of the following parasites is best detected using the modified Ziehl-Neelsen stain?",
+    "opts": [
+      "Giardia lamblia",
+      "Entamoeba histolytica",
+      "Cryptosporidium parvum",
+      "Ascaris lumbricoides"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 79,
+    "q": "Which of the following is not typically found in normal stool?",
+    "opts": [
+      "Undigested vegetable fibers",
+      "Mucus",
+      "Red blood cells",
+      "Bacterial flora"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 80,
+    "q": "Stool pH is normally:",
+    "opts": [
+      "Strongly acidic",
+      "Slightly acidic to neutral",
+      "Strongly alkaline",
+      "Always exactly 7.0"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 81,
+    "q": "What is the best time to examine a stool sample for Giardia lamblia trophozoites?",
+    "opts": [
+      "12 hours after collection",
+      "48 hours after collection",
+      "Within 30 minutes of passage",
+      "After refrigeration"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 82,
+    "q": "Which method is used to concentrate stool samples for ova and parasite detection?",
+    "opts": [
+      "Gram staining",
+      "Floatation and sedimentation",
+      "pH testing",
+      "Biuret method"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 83,
+    "q": "What is the function of iodine in wet mount stool examination?",
+    "opts": [
+      "Kill bacteria",
+      "Enhance motility",
+      "Stain cyst nuclei",
+      "Detect fat"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 84,
+    "q": "A yellowish-green stool in an infant may indicate:",
+    "opts": [
+      "Bacterial infection",
+      "Normal breastfed stool",
+      "Presence of parasites",
+      "Liver cirrhosis"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 85,
+    "q": "Which of the following statements is true about stool collection for microbiological culture?",
+    "opts": [
+      "Stool should always be collected in formalin",
+      "Stool should be collected in a sterile container and transported immediately",
+      "Stool should be air-dried before culturing",
+      "Only formed stool is acceptable"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 86,
+    "q": "Which of the following tests detects reducing sugars in stool?",
+    "opts": [
+      "Sudan III test",
+      "Guaiac test",
+      "Benedict’s test",
+      "Iodine test"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 87,
+    "q": "Which of the following components is commonly evaluated in a macroscopic stool examination?",
+    "opts": [
+      "Motility of trophozoites",
+      "Type of bacterial flora",
+      "Color, consistency, mucus, blood",
+      "Specific parasite eggs"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 88,
+    "q": "What is the ideal temperature for transporting stool samples for parasite examination?",
+    "opts": [
+      "Room temperature",
+      "4°C",
+      "37°C",
+      "-20°C"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 89,
+    "q": "Ova of Schistosoma mansoni in stool are best identified by their:",
+    "opts": [
+      "Oval shape and large operculum",
+      "Lateral spine",
+      "Smooth wall and polar plugs",
+      "Hexacanth embryo"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 90,
+    "q": "Which reagent is used in the preparation of floatation technique for stool examination?",
+    "opts": [
+      "Distilled water",
+      "10% KOH",
+      "Saturated salt or zinc sulfate solution",
+      "Glacial acetic acid"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 91,
+    "q": "Which of the following may cause stool to appear black (apart from bleeding)?",
+    "opts": [
+      "Iron supplements",
+      "Vitamin B12",
+      "Milk",
+      "Antibiotics"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 92,
+    "q": "What is the primary source of agar?",
+    "opts": [
+      "Green algae",
+      "Red algae",
+      "Brown algae",
+      "Blue-green algae"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 93,
+    "q": "At what temperature does agar typically solidify?",
+    "opts": [
+      "100°C",
+      "45°C",
+      "25°C",
+      "0°C"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 94,
+    "q": "Which of the following is NOT a characteristic of agar?",
+    "opts": [
+      "It is digestible by most bacteria",
+      "It remains solid at 37°C",
+      "It is derived from marine algae",
+      "It is used in culture media"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 95,
+    "q": "Which of the following media contains agar as a component?",
+    "opts": [
+      "Nutrient broth",
+      "MacConkey agar",
+      "Tryptic soy broth",
+      "Sabouraud dextrose broth"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 96,
+    "q": "Which of the following is an example of a selective medium?",
+    "opts": [
+      "Blood agar",
+      "Nutrient agar",
+      "MacConkey agar",
+      "Chocolate agar"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 97,
+    "q": "What is the purpose of enrichment media?",
+    "opts": [
+      "To grow only fungi",
+      "To inhibit unwanted bacteria",
+      "To enhance the growth of specific bacteria",
+      "To differentiate based on sugar fermentation"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 98,
+    "q": "Which of the following is an example of an enrichment medium?",
+    "opts": [
+      "Nutrient agar",
+      "MacConkey agar",
+      "Selenite F broth",
+      "Sabouraud agar"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 99,
+    "q": "What type of medium is Sabouraud Dextrose Agar (SDA)?",
+    "opts": [
+      "Selective for fungi",
+      "Enrichment for viruses",
+      "Differential for bacteria",
+      "Transport medium"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 100,
+    "q": "Chocolate agar is used to culture:",
+    "opts": [
+      "Gram-positive cocci",
+      "Anaerobes",
+      "Haemophilus and Neisseria species",
+      "Mycobacteria"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 101,
+    "q": "Which medium is commonly used to isolate Mycobacterium tuberculosis?",
+    "opts": [
+      "MacConkey agar",
+      "Blood agar",
+      "Lowenstein-Jensen medium",
+      "Thayer-Martin agar"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 102,
+    "q": "A transport medium is used to:",
+    "opts": [
+      "Grow bacteria quickly",
+      "Preserve viability during transport",
+      "Kill bacteria during shipping",
+      "Increase colony size"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 103,
+    "q": "Which medium is both selective and differential?",
+    "opts": [
+      "Blood agar",
+      "Chocolate agar",
+      "MacConkey agar",
+      "Nutrient broth"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 104,
+    "q": "CLED agar is primarily used for:",
+    "opts": [
+      "Blood culture",
+      "Fungal isolation",
+      "Urine culture",
+      "TB diagnosis"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 105,
+    "q": "Which culture medium is used to identify lactose fermenters as pink colonies?",
+    "opts": [
+      "Nutrient agar",
+      "MacConkey agar",
+      "Chocolate agar",
+      "Mueller-Hinton agar"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 106,
+    "q": "What is the main purpose of using a differential medium?",
+    "opts": [
+      "Kill unwanted microbes",
+      "Transport organisms",
+      "Visual identification of metabolic differences",
+      "Preserve anaerobes"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 107,
+    "q": "Who developed the Gram staining technique?",
+    "opts": [
+      "Robert Koch",
+      "Hans Christian Gram",
+      "Louis Pasteur",
+      "Alexander Fleming"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 108,
+    "q": "What is the primary stain used in Gram staining?",
+    "opts": [
+      "Methylene blue",
+      "Safranin",
+      "Crystal violet",
+      "Carbol fuchsin"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 109,
+    "q": "Which reagent acts as a mordant in Gram staining?",
+    "opts": [
+      "Alcohol",
+      "Acetone",
+      "Iodine",
+      "Safranin"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 110,
+    "q": "What is the purpose of the mordant in Gram staining?",
+    "opts": [
+      "To decolorize cells",
+      "To kill bacteria",
+      "To fix the primary stain to the cell wall",
+      "To counterstain the cells"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 111,
+    "q": "What type of cell wall do Gram-positive bacteria have?",
+    "opts": [
+      "Thin peptidoglycan layer",
+      "Lipopolysaccharide-rich outer membrane",
+      "Thick peptidoglycan layer",
+      "No cell wall"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 112,
+    "q": "Which of the following bacteria is Gram-negative?",
+    "opts": [
+      "Staphylococcus aureus",
+      "Escherichia coli",
+      "Bacillus subtilis",
+      "Streptococcus pneumoniae"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 113,
+    "q": "What happens if the decolorization step is skipped in Gram staining?",
+    "opts": [
+      "Both Gram-positive and Gram-negative bacteria appear pink",
+      "Both will appear purple",
+      "Gram-negative will appear colorless",
+      "Gram-positive will appear pink"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 114,
+    "q": "Under-decolorization during Gram staining can result in:",
+    "opts": [
+      "Gram-positive appearing red",
+      "Gram-negative appearing purple",
+      "Gram-positive appearing colorless",
+      "No effect on Gram staining"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 115,
+    "q": "Which of the following organisms is typically Gram-positive?",
+    "opts": [
+      "Neisseria gonorrhoeae",
+      "Klebsiella pneumoniae",
+      "Clostridium tetani",
+      "Salmonella typhi"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 116,
+    "q": "Which structure in bacteria retains the crystal violet-iodine complex?",
+    "opts": [
+      "Capsule",
+      "Cell membrane",
+      "Peptidoglycan layer",
+      "Nucleoid"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 117,
+    "q": "What is the purpose of heat-fixing a smear before staining?",
+    "opts": [
+      "To kill the bacteria and preserve morphology",
+      "To stain the bacteria",
+      "To enhance growth of bacteria",
+      "To prevent counterstain uptake"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 118,
+    "q": "Which of these is NOT a limitation of Gram staining?",
+    "opts": [
+      "It cannot differentiate dead vs. live bacteria",
+      "It can’t be used on pure cultures",
+      "Some bacteria are Gram-variable",
+      "Mycobacteria do not stain well with this technique"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 119,
+    "q": "What is a “Gram-variable” organism?",
+    "opts": [
+      "One that doesn’t take up any stain",
+      "One that appears both pink and purple",
+      "One that is always Gram-negative",
+      "One that can change Gram reaction under oxygen"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 120,
+    "q": "Which factor can affect the Gram reaction of bacteria?",
+    "opts": [
+      "Age of the culture",
+      "Presence of capsules",
+      "Shape of bacteria",
+      "Type of microscope used"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 121,
+    "q": "What characteristic is unique to Gram-negative bacteria?",
+    "opts": [
+      "Thick peptidoglycan",
+      "Outer membrane with lipopolysaccharide (LPS)",
+      "Teichoic acid in the cell wall",
+      "Retention of crystal violet"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 122,
+    "q": "What happens if you use too much safranin?",
+    "opts": [
+      "It can intensify purple staining",
+      "It will decolorize Gram-positive cells",
+      "It may mask the crystal violet in Gram-positive cells",
+      "It has no effect on the staining result"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 123,
+    "q": "Which of the following organisms is poorly visualized using Gram stain and requires a different method?",
+    "opts": [
+      "Escherichia coli",
+      "Bacillus subtilis",
+      "Mycobacterium tuberculosis",
+      "Enterococcus faecalis"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 124,
+    "q": "Which anticoagulant is used for peripheral blood film preparation?",
+    "opts": [
+      "Heparin",
+      "EDTA",
+      "Sodium citrate",
+      "Oxalate"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 125,
+    "q": "The normal lifespan of a red blood cell is:",
+    "opts": [
+      "60 days",
+      "90 days",
+      "120 days",
+      "150 days"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 126,
+    "q": "Howell-Jolly bodies are remnants of:",
+    "opts": [
+      "DNA",
+      "RNA",
+      "Hemoglobin",
+      "Iron"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 127,
+    "q": "The Coombs’ test is used to detect:",
+    "opts": [
+      "Hemoglobinopathies",
+      "Autoantibodies against RBCs",
+      "Platelet disorders",
+      "Leukemia"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 128,
+    "q": "Which cell is NOT part of the myeloid series?",
+    "opts": [
+      "Neutrophil",
+      "Basophil",
+      "Lymphocyte",
+      "Eosinophil"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 129,
+    "q": "The normal reference range for hemoglobin in adult males is:",
+    "opts": [
+      "10-12 g/dL",
+      "12-14 g/dL",
+      "13-17 g/dL",
+      "18-22 g/dL"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 130,
+    "q": "Heinz bodies are seen in:",
+    "opts": [
+      "G6PD deficiency",
+      "Sickle cell anemia",
+      "Iron deficiency anemia",
+      "Aplastic anemia"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 131,
+    "q": "ESR (Erythrocyte Sedimentation Rate) is increased in:",
+    "opts": [
+      "Polycythemia",
+      "Sickle cell anemia",
+      "Inflammation",
+      "Dehydration"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 132,
+    "q": "A blood smear shows hypersegmented neutrophils. This suggests:",
+    "opts": [
+      "Iron deficiency anemia",
+      "Vitamin B12 deficiency",
+      "Hemolytic anemia",
+      "Thalassemia"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 133,
+    "q": "The clotting factor absent in serum is:",
+    "opts": [
+      "Factor II",
+      "Factor V",
+      "Factor VIII",
+      "Factor I"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 134,
+    "q": "Which test is used for monitoring warfarin therapy?",
+    "opts": [
+      "aPTT",
+      "PT/INR",
+      "Bleeding time",
+      "Thrombin time"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 135,
+    "q": "Platelet count is performed using:",
+    "opts": [
+      "Neubauer chamber",
+      "Westergren pipette",
+      "Sahli’s hemoglobinometer",
+      "Coagulometer"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 136,
+    "q": "In sickle cell anemia, hemoglobin S polymerizes under:",
+    "opts": [
+      "Alkaline pH",
+      "High oxygen tension",
+      "Low oxygen tension",
+      "Normal conditions"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 137,
+    "q": "Which enzyme is most specific for myocardial infarction?",
+    "opts": [
+      "AST",
+      "CK-MB",
+      "LDH",
+      "ALT"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 138,
+    "q": "Hyperkalemia is defined as serum potassium level above:",
+    "opts": [
+      "3.5 mmol/L",
+      "5.0 mmol/L",
+      "7.0 mmol/L",
+      "9.0 mmol/L"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 139,
+    "q": "The preferred specimen for glucose measurement is:",
+    "opts": [
+      "Serum",
+      "Plasma fluoride",
+      "EDTA blood",
+      "Urine"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 140,
+    "q": "In uncontrolled diabetes mellitus, which ketone body is most abundant?",
+    "opts": [
+      "Acetone",
+      "Acetoacetate",
+      "Beta-hydroxybutyrate",
+      "None"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 141,
+    "q": "The normal reference range of serum creatinine in adults is:",
+    "opts": [
+      "0.1–0.5 mg/dL",
+      "0.6–1.3 mg/dL",
+      "1.5–3.0 mg/dL",
+      "3.5–5.0 mg/dL"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 142,
+    "q": "Which test assesses long-term glucose control?",
+    "opts": [
+      "Fasting blood sugar",
+      "Oral glucose tolerance test",
+      "Random blood sugar",
+      "HbA1c"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 143,
+    "q": "Urea clearance test is used to assess:",
+    "opts": [
+      "Liver function",
+      "Kidney function",
+      "Pancreatic function",
+      "Thyroid function"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 144,
+    "q": "Hyperbilirubinemia in obstructive jaundice is predominantly:",
+    "opts": [
+      "Unconjugated bilirubin",
+      "Conjugated bilirubin",
+      "Delta bilirubin",
+      "All of the above"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 145,
+    "q": "Which electrolyte abnormality is seen in Addison’s disease?",
+    "opts": [
+      "Hypernatremia",
+      "Hyponatremia",
+      "Hyperkalemia",
+      "B & C"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 146,
+    "q": "Serum alkaline phosphatase is markedly elevated in:",
+    "opts": [
+      "Myocardial infarction",
+      "Bone disease",
+      "Hemolytic anemia",
+      "Kidney failure"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 147,
+    "q": "The reagent used in Biuret test for proteins contains:",
+    "opts": [
+      "CuSO₄",
+      "NaOH",
+      "KI",
+      "Both A and B"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 148,
+    "q": "Hypoglycemia in a fasting individual may result from:",
+    "opts": [
+      "Insulinoma",
+      "Diabetes mellitus",
+      "Hyperthyroidism",
+      "Glucagonoma"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 149,
+    "q": "Hyperuricemia is a feature of:",
+    "opts": [
+      "Gout",
+      "Rickets",
+      "Scurvy",
+      "Hypoparathyroidism"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 150,
+    "q": "Hematoxylin stains which component of cells?",
+    "opts": [
+      "Cytoplasm",
+      "Nucleus",
+      "Cell membrane",
+      "Mitochondria"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 151,
+    "q": "The fixative commonly used for histological specimens is:",
+    "opts": [
+      "Ethanol",
+      "Formalin",
+      "Xylene",
+      "Acetone"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 152,
+    "q": "Frozen sections are prepared using:",
+    "opts": [
+      "Microtome",
+      "Cryostat",
+      "Incubator",
+      "Autoclave"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 153,
+    "q": "Which of the following is NOT a step in tissue processing?",
+    "opts": [
+      "Fixation",
+      "Dehydration",
+      "Sectioning",
+      "Incubation"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 154,
+    "q": "Which stain is used to demonstrate connective tissue?",
+    "opts": [
+      "Periodic acid-Schiff (PAS)",
+      "Masson’s trichrome",
+      "Gram stain",
+      "Ziehl-Neelsen stain"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 155,
+    "q": "The common embedding medium for histology is:",
+    "opts": [
+      "Agar",
+      "Paraffin wax",
+      "Gelatin",
+      "Epoxy resin"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 156,
+    "q": "PAS stain is used to demonstrate:",
+    "opts": [
+      "Nuclei",
+      "Glycogen",
+      "Iron",
+      "Calcium"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 157,
+    "q": "Decalcification is required for:",
+    "opts": [
+      "Soft tissues",
+      "Hard tissues",
+      "Fatty tissues",
+      "All tissues"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 158,
+    "q": "What is the function of eosin in H&E staining?",
+    "opts": [
+      "Stains nuclei blue",
+      "Stains cytoplasm pink",
+      "Stains fat droplets",
+      "Stains glycogen red"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 159,
+    "q": "Frozen section technique is commonly used for:",
+    "opts": [
+      "Routine histology",
+      "Rapid intraoperative diagnosis",
+      "Immunohistochemistry",
+      "Special stains"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 160,
+    "q": "A clearing agent used in tissue processing is:",
+    "opts": [
+      "Alcohol",
+      "Xylene",
+      "Formalin",
+      "Acetone"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 161,
+    "q": "Autolysis in tissue samples occurs due to:",
+    "opts": [
+      "Poor fixation",
+      "Over-dehydration",
+      "Excessive embedding",
+      "Proper sectioning"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 162,
+    "q": "Ziehl-Neelsen stain is used to detect:",
+    "opts": [
+      "Gram-positive bacteria",
+      "Fungi",
+      "Acid-fast bacilli",
+      "Spirochetes"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 163,
+    "q": "Blood culture bottles should be incubated at:",
+    "opts": [
+      "4°C",
+      "25°C",
+      "35-37°C",
+      "50°C"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 164,
+    "q": "Catalase test differentiates:",
+    "opts": [
+      "Staphylococci from Streptococci",
+      "Gram-positive from Gram-negative bacteria",
+      "Enterobacteriaceae from Pseudomonas",
+      "Bacilli from Cocci"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 165,
+    "q": "Chocolate agar is enriched to grow:",
+    "opts": [
+      "E. coli",
+      "Neisseria species",
+      "Salmonella",
+      "Clostridium"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 166,
+    "q": "The causative agent of syphilis is:",
+    "opts": [
+      "Treponema pallidum",
+      "Borrelia burgdorferi",
+      "Leptospira interrogans",
+      "Mycoplasma pneumoniae"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 167,
+    "q": "McFarland standards are used to:",
+    "opts": [
+      "Determine bacterial count in urine",
+      "Standardize inoculum density for susceptibility testing",
+      "Identify fungal spores",
+      "Measure antibiotic potency"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 168,
+    "q": "The gram stain was developed by:",
+    "opts": [
+      "Robert Koch",
+      "Louis Pasteur",
+      "Christian Gram",
+      "Joseph Lister"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 169,
+    "q": "Lancefield grouping is based on:",
+    "opts": [
+      "Cell wall carbohydrates",
+      "Flagellar antigens",
+      "Toxins",
+      "Spore formation"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 170,
+    "q": "Which organism produces a greenish pigment on nutrient agar?",
+    "opts": [
+      "E. coli",
+      "Pseudomonas aeruginosa",
+      "Klebsiella pneumoniae",
+      "Proteus mirabilis"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 171,
+    "q": "A positive CAMP test indicates:",
+    "opts": [
+      "Streptococcus agalactiae",
+      "Streptococcus pyogenes",
+      "Staphylococcus aureus",
+      "Enterococcus faecalis"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 172,
+    "q": "Which fungal pathogen is dimorphic?",
+    "opts": [
+      "Candida albicans",
+      "Aspergillus fumigatus",
+      "Cryptococcus neoformans",
+      "Histoplasma capsulatum"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 173,
+    "q": "Oxidase test is positive in:",
+    "opts": [
+      "E. coli",
+      "Pseudomonas aeruginosa",
+      "Klebsiella pneumoniae",
+      "Enterobacter cloacae"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 174,
+    "q": "The infective stage of Plasmodium falciparum for humans is:",
+    "opts": [
+      "Sporozoite",
+      "Merozoite",
+      "Trophozoite",
+      "Gametocyte"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 175,
+    "q": "Entamoeba histolytica is primarily transmitted through:",
+    "opts": [
+      "Blood transfusion",
+      "Contaminated water",
+      "Airborne droplets",
+      "Direct skin contact"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 176,
+    "q": "The diagnostic stage of Ascaris lumbricoides in stool is:",
+    "opts": [
+      "Larva",
+      "Adult worm",
+      "Fertilized egg",
+      "Cyst"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 177,
+    "q": "The intermediate host for Schistosoma haematobium is:",
+    "opts": [
+      "Mosquito",
+      "Freshwater snail",
+      "Pig",
+      "Cow"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 178,
+    "q": "Taenia solium causes cysticercosis when:",
+    "opts": [
+      "Eggs are ingested",
+      "Larvae are ingested",
+      "Adults are ingested",
+      "Cysts are ingested"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 179,
+    "q": "Giardia lamblia trophozoites are best detected in:",
+    "opts": [
+      "Formed stool",
+      "Duodenal aspirates",
+      "Blood samples",
+      "Urine samples"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 180,
+    "q": "The vector for Leishmania donovani is:",
+    "opts": [
+      "Tsetse fly",
+      "Sandfly",
+      "Mosquito",
+      "Tick"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 181,
+    "q": "Enterobius vermicularis eggs are best collected using:",
+    "opts": [
+      "Stool sample",
+      "Urine sample",
+      "Perianal swab",
+      "Blood smear"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 182,
+    "q": "Trichinella spiralis infection is acquired by consuming:",
+    "opts": [
+      "Undercooked beef",
+      "Contaminated water",
+      "Undercooked pork",
+      "Raw vegetables"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 183,
+    "q": "The diagnostic stage of Strongyloides stercoralis in stool is:",
+    "opts": [
+      "Rhabditiform larva",
+      "Filariform larva",
+      "Egg",
+      "Adult worm"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 184,
+    "q": "Trypanosoma brucei is transmitted by:",
+    "opts": [
+      "Sandfly",
+      "Tsetse fly",
+      "Mosquito",
+      "Tick"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 185,
+    "q": "The infective form of Toxoplasma gondii for humans is:",
+    "opts": [
+      "Tachyzoite",
+      "Bradyzoite",
+      "Oocyst",
+      "Sporozoite"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 186,
+    "q": "Onchocerca volvulus causes:",
+    "opts": [
+      "River blindness",
+      "Elephantiasis",
+      "Sleeping sickness",
+      "Chagas disease"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 187,
+    "q": "The diagnostic method for Trichomonas vaginalis is:",
+    "opts": [
+      "Blood smear",
+      "Urine culture",
+      "Wet mount microscopy",
+      "Stool examination"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 188,
+    "q": "Echinococcus granulosus causes:",
+    "opts": [
+      "Hydatid cysts",
+      "Cysticercosis",
+      "Schistosomiasis",
+      "Filariasis"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 189,
+    "q": "The definitive host for Toxoplasma gondii is:",
+    "opts": [
+      "Dog",
+      "Cat",
+      "Human",
+      "Pig"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 190,
+    "q": "Fasciola hepatica primarily infects the:",
+    "opts": [
+      "Lungs",
+      "Liver",
+      "Intestines",
+      "Brain"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 191,
+    "q": "The vector for Babesia microti is:",
+    "opts": [
+      "Mosquito",
+      "Tick",
+      "Flea",
+      "Louse"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 192,
+    "q": "Dracunculus medinensis is transmitted through:",
+    "opts": [
+      "Mosquito bite",
+      "Ingestion of contaminated water",
+      "Tick bite",
+      "Skin penetration"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 193,
+    "q": "The infective stage of Hookworm is:",
+    "opts": [
+      "Egg",
+      "Rhabditiform larva",
+      "Filariform larva",
+      "Adult worm"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 194,
+    "q": "Staphylococcus aureus is:",
+    "opts": [
+      "Gram-negative cocci",
+      "Gram-positive cocci",
+      "Gram-negative rod",
+      "Gram-positive rod"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 195,
+    "q": "The catalase test differentiates:",
+    "opts": [
+      "Streptococci from Enterococci",
+      "Staphylococci from Streptococci",
+      "Gram-positive from Gram-negative bacteria",
+      "Aerobes from anaerobes"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 196,
+    "q": "Mycobacterium tuberculosis is best stained using:",
+    "opts": [
+      "Gram stain",
+      "Acid-fast stain",
+      "India ink",
+      "Giemsa stain"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 197,
+    "q": "Escherichia coli is:",
+    "opts": [
+      "Gram-positive cocci",
+      "Gram-negative rod",
+      "Gram-positive rod",
+      "Gram-negative cocci"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 198,
+    "q": "The CAMP test is used to identify:",
+    "opts": [
+      "Streptococcus pyogenes",
+      "Streptococcus agalactiae",
+      "Staphylococcus aureus",
+      "Enterococcus faecalis"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 199,
+    "q": "Clostridium tetani produces:",
+    "opts": [
+      "Neurotoxin",
+      "Enterotoxin",
+      "Hemolysin",
+      "Exotoxin"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 200,
+    "q": "Neisseria gonorrhoeae is:",
+    "opts": [
+      "Gram-positive cocci",
+      "Gram-negative cocci",
+      "Gram-positive rod",
+      "Gram-negative rod"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 201,
+    "q": "The oxidase test is positive in:",
+    "opts": [
+      "Escherichia coli",
+      "Pseudomonas aeruginosa",
+      "Staphylococcus aureus",
+      "Streptococcus pneumoniae"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 202,
+    "q": "Salmonella typhi causes:",
+    "opts": [
+      "Cholera",
+      "Typhoid fever",
+      "Dysentery",
+      "Tuberculosis"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 203,
+    "q": "Helicobacter pylori is associated with:",
+    "opts": [
+      "Gastric ulcers",
+      "Skin infections",
+      "Urinary tract infections",
+      "Pneumonia"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 204,
+    "q": "Legionella pneumophila is transmitted through:",
+    "opts": [
+      "Contaminated water aerosols",
+      "Direct contact",
+      "Food ingestion",
+      "Blood transfusion"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 205,
+    "q": "The coagulase test is used to identify:",
+    "opts": [
+      "Streptococcus pyogenes",
+      "Staphylococcus aureus",
+      "Escherichia coli",
+      "Pseudomonas aeruginosa"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 206,
+    "q": "Bacillus anthracis forms:",
+    "opts": [
+      "Capsules",
+      "Spores",
+      "Pili",
+      "Flagella"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 207,
+    "q": "The most common cause of hospital-acquired infections is:",
+    "opts": [
+      "Klebsiella pneumoniae",
+      "Escherichia coli",
+      "Staphylococcus aureus",
+      "Pseudomonas aeruginosa"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 208,
+    "q": "A selective medium for Salmonella and Shigella is:",
+    "opts": [
+      "Chocolate agar",
+      "MacConkey agar",
+      "XLD agar",
+      "Blood agar"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 209,
+    "q": "Treponema pallidum causes:",
+    "opts": [
+      "Gonorrhea",
+      "Syphilis",
+      "Chlamydia",
+      "Typhoid"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 210,
+    "q": "The shape of Vibrio cholerae is:",
+    "opts": [
+      "Coccus",
+      "Bacillus",
+      "Comma-shaped",
+      "Spiral"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 211,
+    "q": "Bacteria that grow best at moderate temperatures are:",
+    "opts": [
+      "Thermophiles",
+      "Mesophiles",
+      "Psychrophiles",
+      "Acidophiles"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 212,
+    "q": "The Quellung reaction is used to identify:",
+    "opts": [
+      "Haemophilus influenzae",
+      "Streptococcus pneumoniae",
+      "Neisseria meningitidis",
+      "Listeria monocytogenes"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 213,
+    "q": "The Gram stain’s decolorizer is:",
+    "opts": [
+      "Crystal violet",
+      "Safranin",
+      "Alcohol/acetone",
+      "Iodine"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 214,
+    "q": "The anticoagulant used for full blood count is:",
+    "opts": [
+      "Heparin",
+      "EDTA",
+      "Sodium citrate",
+      "Oxalate"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 215,
+    "q": "Normal hemoglobin range for adult males is:",
+    "opts": [
+      "9–11 g/dL",
+      "11–13 g/dL",
+      "13–17 g/dL",
+      "18–22 g/dL"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 216,
+    "q": "The site of adult hematopoiesis is:",
+    "opts": [
+      "Liver",
+      "Bone marrow",
+      "Spleen",
+      "Kidney"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 217,
+    "q": "Which stain is used in reticulocyte count?",
+    "opts": [
+      "Leishman",
+      "Giemsa",
+      "Methylene blue",
+      "Wright’s stain"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 218,
+    "q": "PCV is also known as:",
+    "opts": [
+      "Hemoglobin concentration",
+      "Erythrocyte sedimentation rate",
+      "Hematocrit",
+      "Red cell count"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 219,
+    "q": "A characteristic cell in iron deficiency anemia is:",
+    "opts": [
+      "Microcytic hypochromic",
+      "Macrocytic",
+      "Normocytic",
+      "Megaloblastic"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 220,
+    "q": "Platelets are responsible for:",
+    "opts": [
+      "Oxygen transport",
+      "Immunity",
+      "Coagulation",
+      "Acid-base balance"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 221,
+    "q": "The life span of RBCs is approximately:",
+    "opts": [
+      "30 days",
+      "60 days",
+      "90 days",
+      "120 days"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 222,
+    "q": "ESR stands for:",
+    "opts": [
+      "Erythrocyte Serum Ratio",
+      "Erythrocyte Sedimentation Rate",
+      "Enzyme Sedimentation Ratio",
+      "Erythrocyte Solution Rate"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 223,
+    "q": "The function of neutrophils includes:",
+    "opts": [
+      "Antibody production",
+      "Phagocytosis",
+      "Histamine release",
+      "Oxygen transport"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 224,
+    "q": "Sickle cell anemia is due to:",
+    "opts": [
+      "Excess iron",
+      "Abnormal hemoglobin",
+      "Vitamin B12 deficiency",
+      "Bone marrow suppression"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 225,
+    "q": "Heparin acts by:",
+    "opts": [
+      "Increasing fibrinogen",
+      "Inhibiting thrombin",
+      "Stimulating platelet formation",
+      "Increasing red cell production"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 226,
+    "q": "Coagulation factor VIII deficiency results in:",
+    "opts": [
+      "Hemophilia B",
+      "Hemophilia A",
+      "von Willebrand disease",
+      "Sickle cell disease"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 227,
+    "q": "The stain used in peripheral blood film is:",
+    "opts": [
+      "Ziehl-Neelsen",
+      "Gram stain",
+      "Leishman stain",
+      "H&E"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 228,
+    "q": "White blood cells are classified into:",
+    "opts": [
+      "RBCs and WBCs",
+      "Granulocytes and agranulocytes",
+      "Monocytes and lymphocytes",
+      "Plasma and serum"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 229,
+    "q": "The most abundant WBC is:",
+    "opts": [
+      "Basophils",
+      "Monocytes",
+      "Lymphocytes",
+      "Neutrophils"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 230,
+    "q": "Which organ removes old RBCs?",
+    "opts": [
+      "Liver",
+      "Spleen",
+      "Kidney",
+      "Lymph node"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 231,
+    "q": "The test used to detect D-dimer is for:",
+    "opts": [
+      "Hemoglobin",
+      "Bleeding time",
+      "Clot breakdown",
+      "Platelet count"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 232,
+    "q": "A low platelet count is called:",
+    "opts": [
+      "Leukopenia",
+      "Thrombocytopenia",
+      "Anemia",
+      "Hemophilia"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 233,
+    "q": "Which cell is largest in a normal blood smear?",
+    "opts": [
+      "Lymphocyte",
+      "Monocyte",
+      "Neutrophil",
+      "Eosinophil"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 234,
+    "q": "The fixative commonly used in histopathology is:",
+    "opts": [
+      "Methanol",
+      "Formalin",
+      "Acetone",
+      "Xylene"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 235,
+    "q": "H&E stain stands for:",
+    "opts": [
+      "Haemoglobin & Eosin",
+      "Hematoxylin & Eosin",
+      "Hemoglobin & Erythrosin",
+      "Histamine & Eosin"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 236,
+    "q": "The purpose of tissue embedding is to:",
+    "opts": [
+      "Dehydrate tissues",
+      "Make tissue transparent",
+      "Support tissue for sectioning",
+      "Stain the tissue"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 237,
+    "q": "The clearing agent used in tissue processing is:",
+    "opts": [
+      "Formalin",
+      "Alcohol",
+      "Paraffin",
+      "Xylene"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 238,
+    "q": "PAS stain is used to demonstrate:",
+    "opts": [
+      "Nuclei",
+      "Fungi and glycogen",
+      "Muscle",
+      "Fat"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 239,
+    "q": "The endpoint of decalcification is determined by:",
+    "opts": [
+      "Smell",
+      "Physical test",
+      "Radiography or chemical test",
+      "Temperature"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 240,
+    "q": "Cytology is the study of:",
+    "opts": [
+      "Organs",
+      "Cells",
+      "Tissues",
+      "Blood"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 241,
+    "q": "The fixative used in Pap smear is:",
+    "opts": [
+      "Acetone",
+      "95% ethanol",
+      "Water",
+      "Chloroform"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 242,
+    "q": "The first step in tissue processing is:",
+    "opts": [
+      "Clearing",
+      "Fixation",
+      "Embedding",
+      "Staining"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 243,
+    "q": "Haematoxylin stains:",
+    "opts": [
+      "Cytoplasm blue",
+      "Nucleus blue/purple",
+      "Fat red",
+      "Collagen pink"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 244,
+    "q": "The routine stain for histology is:",
+    "opts": [
+      "PAS",
+      "Giemsa",
+      "H&E",
+      "Ziehl-Neelsen"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 245,
+    "q": "A cytological smear is usually taken from:",
+    "opts": [
+      "Blood",
+      "Tissue block",
+      "Body fluids or scrapings",
+      "Muscle"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 246,
+    "q": "The paraffin wax melting point is:",
+    "opts": [
+      "30–40°C",
+      "45–60°C",
+      "10–20°C",
+      "100°C"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 247,
+    "q": "The purpose of dehydration is to:",
+    "opts": [
+      "Fix the tissue",
+      "Remove water",
+      "Harden the tissue",
+      "Clear the tissue"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 248,
+    "q": "A cryostat is used for:",
+    "opts": [
+      "Freezing and cutting tissue",
+      "Heating wax",
+      "Drying slides",
+      "Embedding"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 249,
+    "q": "Clearing in tissue processing is done:",
+    "opts": [
+      "After fixation",
+      "After staining",
+      "After dehydration",
+      "Before sectioning"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 250,
+    "q": "Cytoplasmic stain in H&E is:",
+    "opts": [
+      "Haematoxylin",
+      "Eosin",
+      "Methylene blue",
+      "Safranin"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 251,
+    "q": "Formalin is a solution of formaldehyde in:",
+    "opts": [
+      "Water",
+      "Alcohol",
+      "Buffered water",
+      "Acid"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 252,
+    "q": "Which section thickness is ideal for routine histology?",
+    "opts": [
+      "2 µm",
+      "5 µm",
+      "10 µm",
+      "20 µm"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 253,
+    "q": "The substance used for embedding is:",
+    "opts": [
+      "Formalin",
+      "Ethanol",
+      "Paraffin wax",
+      "Hematoxylin"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 254,
+    "q": "Immunoglobulin most abundant in serum:",
+    "opts": [
+      "IgA",
+      "IgM",
+      "IgE",
+      "IgG"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 255,
+    "q": "Immunoglobulin involved in allergic reactions:",
+    "opts": [
+      "IgD",
+      "IgM",
+      "IgE",
+      "IgG"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 256,
+    "q": "The cell that produces antibodies:",
+    "opts": [
+      "T cells",
+      "B cells",
+      "Macrophages",
+      "Neutrophils"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 257,
+    "q": "Antigen-antibody reaction is:",
+    "opts": [
+      "Irreversible",
+      "Physical",
+      "Specific",
+      "Non-specific"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 258,
+    "q": "ELISA is used to detect:",
+    "opts": [
+      "DNA",
+      "RNA",
+      "Antigen/Antibody",
+      "Hormones only"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 259,
+    "q": "The first antibody to appear in primary immune response:",
+    "opts": [
+      "IgG",
+      "IgM",
+      "IgE",
+      "IgA"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 260,
+    "q": "Delayed hypersensitivity is mediated by:",
+    "opts": [
+      "B cells",
+      "Antibodies",
+      "T cells",
+      "Mast cells"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 261,
+    "q": "Ouchterlony technique is used for:",
+    "opts": [
+      "Agglutination",
+      "Precipitation",
+      "Neutralization",
+      "Hemolysis"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 262,
+    "q": "The complement system is part of:",
+    "opts": [
+      "Adaptive immunity",
+      "Cellular immunity",
+      "Humoral innate immunity",
+      "Passive immunity"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 263,
+    "q": "The test used to detect Rheumatoid factor:",
+    "opts": [
+      "CRP",
+      "ELISA",
+      "Latex agglutination",
+      "RPR"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 264,
+    "q": "IgA is found in highest concentration in:",
+    "opts": [
+      "Plasma",
+      "Saliva and mucosal secretions",
+      "Tears",
+      "CSF"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 265,
+    "q": "Which of the following is an autoimmune disease?",
+    "opts": [
+      "Malaria",
+      "Typhoid",
+      "Systemic lupus erythematosus",
+      "Tuberculosis"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 266,
+    "q": "The test used to detect syphilis is:",
+    "opts": [
+      "VDRL",
+      "ELISA",
+      "Western blot",
+      "CRP"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 267,
+    "q": "Monoclonal antibodies are produced by:",
+    "opts": [
+      "Bacteria",
+      "Hybridoma cells",
+      "Plasma cells only",
+      "T cells"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 268,
+    "q": "A substance that enhances immune response to an antigen:",
+    "opts": [
+      "Adjuvant",
+      "Allergen",
+      "Antibody",
+      "Immunogen"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 269,
+    "q": "Agglutination reaction involves:",
+    "opts": [
+      "Soluble antigen",
+      "Soluble antibody",
+      "Particulate antigen",
+      "DNA fragments"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 270,
+    "q": "The test used to determine blood group antibodies:",
+    "opts": [
+      "Coombs test",
+      "ELISA",
+      "RPR",
+      "VDRL"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 271,
+    "q": "Cell-mediated immunity is carried out by:",
+    "opts": [
+      "B cells",
+      "T cells",
+      "Neutrophils",
+      "Monocytes"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 272,
+    "q": "Natural killer cells are part of:",
+    "opts": [
+      "Adaptive immunity",
+      "Passive immunity",
+      "Innate immunity",
+      "Humoral immunity"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 273,
+    "q": "General tissue structures are demonstrated by any of the following except;",
+    "opts": [
+      "Neutral red",
+      "Eosin",
+      "Haematoxylin",
+      "1% acid alcohol"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 274,
+    "q": "The following are mountant except;",
+    "opts": [
+      "Thymol",
+      "Acid Balsam",
+      "DPX",
+      "Karo corn syrup"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 275,
+    "q": "One of the following is used to decalcify teeth;",
+    "opts": [
+      "Glacial acetic acid",
+      "Chromic acid",
+      "Trichloroacetic acid",
+      "Nitric acid"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 276,
+    "q": "Which fixative is commonly used for preserving tissue morphology in histopathology?",
+    "opts": [
+      "Ethanol",
+      "Formalin",
+      "Acetone",
+      "Osmium tetroxide"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 277,
+    "q": "Which stain is used to detect collagen fibers in histological sections?",
+    "opts": [
+      "Hematoxylin",
+      "Eosin",
+      "Masson's Trichrome",
+      "Periodic Acid-Schiff (PAS)"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 278,
+    "q": "What is the main use of frozen sections in histopathology?",
+    "opts": [
+      "Routine diagnostic procedures",
+      "Rapid intraoperative diagnosis",
+      "Decalcification of hard tissues",
+      "Staining for connective tissues"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 279,
+    "q": "Which of the following is an example of a progressive stain?",
+    "opts": [
+      "Haematoxylin",
+      "Eosin",
+      "Alcian Blue",
+      "PAS"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 280,
+    "q": "What is the primary role of eosin in the Hematoxylin and Eosin (H&E) stain?",
+    "opts": [
+      "Staining nuclei",
+      "Staining connective tissues",
+      "Staining cytoplasm and extracellular matrix",
+      "Fixing tissue structures"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 281,
+    "q": "Which histological stain is most commonly used to identify glycogen in tissue sections?",
+    "opts": [
+      "Periodic Acid-Schiff (PAS)",
+      "Alcian Blue",
+      "Oil Red O",
+      "Silver stain"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 282,
+    "q": "What is the ideal thickness of sections cut on a microtome for routine histology?",
+    "opts": [
+      "1–2 µm",
+      "3–5 µm",
+      "6–10 µm",
+      "10–15 µm"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 283,
+    "q": "Which of the following is a component of the Zenker's fixative?",
+    "opts": [
+      "Ethanol",
+      "Formalin",
+      "Mercuric chloride",
+      "Osmium tetroxide"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 284,
+    "q": "Which staining method is used to identify amyloid deposits in tissues?",
+    "opts": [
+      "Masson's Trichrome",
+      "Congo Red",
+      "Alcian Blue",
+      "PAS"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 285,
+    "q": "What is the main purpose of xylene in tissue processing?",
+    "opts": [
+      "Fixation of tissues",
+      "Clearing tissues during dehydration",
+      "Staining cytoplasmic structures",
+      "Decalcification of hard tissues"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 286,
+    "q": "Which step follows fixation in the histopathological tissue preparation process?",
+    "opts": [
+      "Embedding",
+      "Sectioning",
+      "Dehydration",
+      "Staining"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 287,
+    "q": "What is the role of Bouin's solution in histopathology?",
+    "opts": [
+      "Embedding tissue in paraffin",
+      "Preserving glycogen and soft tissues",
+      "Decalcifying bone",
+      "Clearing fatty tissues"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 288,
+    "q": "Which special stain is used for demonstrating fungi in histological sections?",
+    "opts": [
+      "Masson's Trichrome",
+      "Grocott's Methenamine Silver (GMS)",
+      "Alcian Blue",
+      "Oil Red O"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 289,
+    "q": "Which embedding medium is commonly used for electron microscopy?",
+    "opts": [
+      "Paraffin wax",
+      "Agar",
+      "Resin (Epoxy or Acrylic)",
+      "Gelatin"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 290,
+    "q": "What is the purpose of hematoxylin in the H&E stain?",
+    "opts": [
+      "Staining cytoplasm",
+      "Staining nuclei",
+      "Staining connective tissue",
+      "Decalcification"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 291,
+    "q": "Which stain is commonly used in cytology for routine examination?",
+    "opts": [
+      "Hematoxylin and Eosin (H&E)",
+      "Papanicolaou stain",
+      "Ziehl-Neelsen stain",
+      "Periodic acid-Schiff (PAS)"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 292,
+    "q": "Which chemical is commonly used for dehydrating tissues during processing?",
+    "opts": [
+      "Formalin",
+      "Acetone",
+      "Ethanol",
+      "Xylene"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 293,
+    "q": "What is the main advantage of formalin as a fixative?",
+    "opts": [
+      "Rapid penetration into tissue",
+      "Preservation of enzymatic activity",
+      "Maintenance of tissue morphology",
+      "Decalcification of tissues"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 294,
+    "q": "Which organelle is the site of protein synthesis?",
+    "opts": [
+      "Mitochondria",
+      "Ribosome",
+      "Lysosome",
+      "Nucleus"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 295,
+    "q": "Which is the most common fixative used in cytology?",
+    "opts": [
+      "Formalin",
+      "Methanol",
+      "Ethanol",
+      "Glutaraldehyde"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 296,
+    "q": "Which technique is most commonly used to obtain cells for cytological examination?",
+    "opts": [
+      "Core needle biopsy",
+      "Fine needle aspiration cytology (FNAC)",
+      "Surgical excision",
+      "Endoscopic biopsy"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 297,
+    "q": "Which cytological finding is most suggestive of malignancy?",
+    "opts": [
+      "Uniform nuclear size",
+      "Nuclear pleomorphism",
+      "Abundant cytoplasm",
+      "Absence of mitotic figures"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 298,
+    "q": "Which of the following cells are identified in a Pap smear?",
+    "opts": [
+      "Squamous epithelial cells",
+      "Lymphocytes",
+      "Hepatocytes",
+      "Plasma cells"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 299,
+    "q": "Which of the following is an example of exfoliative cytology?",
+    "opts": [
+      "Pap smear",
+      "FNAC",
+      "Core biopsy",
+      "Endoscopic brush biopsy"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 300,
+    "q": "Which type of cancer is commonly diagnosed using sputum cytology?",
+    "opts": [
+      "Breast cancer",
+      "Lung cancer",
+      "Colon cancer",
+      "Liver cancer"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 301,
+    "q": "Which cell type is commonly seen in sputum cytology?",
+    "opts": [
+      "Squamous cells",
+      "Cuboidal cells",
+      "Columnar cells",
+      "Transitional cells"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 302,
+    "q": "What is the nuclear-cytoplasmic ratio in malignant cells?",
+    "opts": [
+      "Decreased",
+      "Increased",
+      "Normal",
+      "Absent"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 303,
+    "q": "Which cytological method is used to study the pleural or peritoneal fluid?",
+    "opts": [
+      "Exfoliative cytology",
+      "FNAC",
+      "Tissue biopsy",
+      "Bone marrow aspiration"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 304,
+    "q": "What is the purpose of centrifugation in cytology?",
+    "opts": [
+      "Fixing cells",
+      "Concentrating cells for examination",
+      "Staining cells",
+      "Dissolving cellular debris"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 305,
+    "q": "What type of cells are typically seen in a benign lesion?",
+    "opts": [
+      "Anaplastic cells",
+      "Uniform cells with regular nuclei",
+      "Pleomorphic cells",
+      "Cells with increased mitotic activity"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 306,
+    "q": "What is the typical finding in cytology of viral infections?",
+    "opts": [
+      "Multinucleated giant cells",
+      "Nuclear inclusions",
+      "Cytoplasmic inclusions",
+      "All of the above"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 307,
+    "q": "Which cytological feature is characteristic of squamous cell carcinoma?",
+    "opts": [
+      "Keratin pearls",
+      "Spindle-shaped cells",
+      "Signet ring cells",
+      "Rosette formation"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 308,
+    "q": "Which of the following is the hallmark of apoptosis in cytology?",
+    "opts": [
+      "Cellular swelling",
+      "Chromatin condensation",
+      "Mitochondrial swelling",
+      "Cytoplasmic vacuolation"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 309,
+    "q": "What is the most common site for obtaining a fine needle aspiration biopsy in the thyroid?",
+    "opts": [
+      "Right lobe",
+      "Left lobe",
+      "Isthmus",
+      "Any palpable nodule"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 310,
+    "q": "Which stain is used to detect glycogen in cytological samples?",
+    "opts": [
+      "PAS stain",
+      "Giemsa stain",
+      "Hematoxylin",
+      "Wright's stain"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 311,
+    "q": "Which cytological feature is seen in adenocarcinoma?",
+    "opts": [
+      "Intracytoplasmic mucin",
+      "Keratinization",
+      "Giant cells",
+      "Necrosis"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 312,
+    "q": "Which technique uses cells obtained by scraping the oral mucosa?",
+    "opts": [
+      "FNAC",
+      "Exfoliative cytology",
+      "Tissue biopsy",
+      "Endoscopic biopsy"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 313,
+    "q": "Which of the following is commonly used to detect cervical dysplasia?",
+    "opts": [
+      "FNAC",
+      "Pap smear",
+      "Core biopsy",
+      "Immunohistochemistry"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 314,
+    "q": "What is the most common cause of false negatives in Pap smears?",
+    "opts": [
+      "Inadequate sampling",
+      "Overstaining",
+      "Contamination",
+      "Equipment failure"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 315,
+    "q": "Which of the following is the most commonly used stain for FNAC?",
+    "opts": [
+      "Giemsa",
+      "Hematoxylin and Eosin",
+      "Gram stain",
+      "PAS stain"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 316,
+    "q": "What is the primary function of hemoglobin in red blood cells?",
+    "opts": [
+      "Transporting nutrients",
+      "Transporting oxygen",
+      "Immune defense",
+      "Blood clotting"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 317,
+    "q": "Which of the following is the most common type of anemia worldwide?",
+    "opts": [
+      "Pernicious anemia",
+      "Iron deficiency anemia",
+      "Hemolytic anemia",
+      "Sickle cell anemia"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 318,
+    "q": "Which of the following is characteristic of sickle cell anemia?",
+    "opts": [
+      "Macrocytic red blood cells",
+      "Microcytic red blood cells",
+      "Abnormally shaped red blood cells",
+      "Hypersegmented neutrophils"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 319,
+    "q": "Which of the following cells are primarily involved in blood clotting?",
+    "opts": [
+      "Erythrocytes",
+      "Leukocytes",
+      "Platelets",
+      "Plasma cells"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 320,
+    "q": "What is the normal range of hemoglobin in adult males?",
+    "opts": [
+      "10-12 g/dL",
+      "13-17 g/dL",
+      "8-10 g/dL",
+      "18-20 g/dL"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 321,
+    "q": "What is the primary organ responsible for the production of erythropoietin?",
+    "opts": [
+      "Liver",
+      "Kidney",
+      "Spleen",
+      "Bone marrow"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 322,
+    "q": "Which clotting factor is deficient in hemophilia A?",
+    "opts": [
+      "Factor VIII",
+      "Factor IX",
+      "Factor XI",
+      "Factor V"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 323,
+    "q": "The Coombs test is used to detect which of the following?",
+    "opts": [
+      "Hemoglobin levels",
+      "Antibodies against red blood cells",
+      "Platelet count",
+      "Blood glucose levels"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 324,
+    "q": "What is the most common cause of Vitamin B12 deficiency?",
+    "opts": [
+      "Chronic blood loss",
+      "Autoimmune gastritis",
+      "Iron deficiency",
+      "Folate deficiency"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 325,
+    "q": "Auer rods are seen in which of the following conditions?",
+    "opts": [
+      "Chronic lymphocytic leukemia",
+      "Acute myeloid leukemia",
+      "Polycythemia vera",
+      "Multiple myeloma"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 326,
+    "q": "What is the primary site of hematopoiesis in adults?",
+    "opts": [
+      "Liver",
+      "Bone marrow",
+      "Spleen",
+      "Lymph nodes"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 327,
+    "q": "Which of the following is a characteristic feature of chronic myeloid leukemia (CML)?",
+    "opts": [
+      "Philadelphia chromosome",
+      "Auer rods",
+      "Hypersegmented neutrophils",
+      "Decreased white blood cell count"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 328,
+    "q": "The term \"pancytopenia\" refers to the reduction of which of the following?",
+    "opts": [
+      "Red blood cells, white blood cells, and platelets",
+      "Hemoglobin and red blood cells only",
+      "Lymphocytes and neutrophils only",
+      "Red blood cells and platelets only"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 329,
+    "q": "What type of anemia is commonly associated with a deficiency of folate?",
+    "opts": [
+      "Microcytic anemia",
+      "Macrocytic anemia",
+      "Hemolytic anemia",
+      "Normocytic anemia"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 330,
+    "q": "What is the hallmark feature of multiple myeloma?",
+    "opts": [
+      "Increased platelet count",
+      "Hypercalcemia and lytic bone lesions",
+      "Low erythropoietin levels",
+      "Spherocytosis"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 331,
+    "q": "In which condition is a \"target cell\" commonly seen?",
+    "opts": [
+      "Iron deficiency anemia",
+      "Thalassemia",
+      "Pernicious anemia",
+      "Leukemia"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 332,
+    "q": "\"Howell-Jolly body\" is commonly seen in which of the following conditions?",
+    "opts": [
+      "Iron deficiency anemia",
+      "Post-splenectomy",
+      "Sickle cell disease",
+      "Vitamin B12 deficiency"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 333,
+    "q": "Which of the following is used to evaluate the intrinsic pathway of the coagulation cascade?",
+    "opts": [
+      "Prothrombin time (PT)",
+      "Activated partial thromboplastin time (aPTT)",
+      "Fibrinogen level",
+      "Thrombin time"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 334,
+    "q": "Which of the following is NOT a characteristic of iron deficiency anemia?",
+    "opts": [
+      "Microcytic hypochromic red blood cells",
+      "Increased total iron-binding capacity (TIBC)",
+      "Decreased serum ferritin",
+      "Increased serum iron"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 335,
+    "q": "What is the most common type of white blood cell in peripheral blood?",
+    "opts": [
+      "Lymphocytes",
+      "Neutrophils",
+      "Eosinophils",
+      "Monocytes"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 336,
+    "q": "What does an elevated reticulocyte count indicate?",
+    "opts": [
+      "Bone marrow suppression",
+      "Increased red blood cell production",
+      "Decreased hemoglobin synthesis",
+      "Platelet destruction"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 337,
+    "q": "Which of the following is a common feature of megaloblastic anemia?",
+    "opts": [
+      "Microcytic red blood cells",
+      "Hypersegmented neutrophils",
+      "Increased reticulocyte count",
+      "Decreased mean corpuscular volume (MCV)"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 338,
+    "q": "Which of the following is the primary cause of polycythemia vera?",
+    "opts": [
+      "JAK2 mutation",
+      "Vitamin B12 deficiency",
+      "Autoimmune destruction of red blood cells",
+      "Chronic blood loss"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 339,
+    "q": "G6PD deficiency can lead to which of the following?",
+    "opts": [
+      "Megaloblastic anemia",
+      "Hemolytic anemia",
+      "Aplastic anemia",
+      "Macrocytic anemia"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 340,
+    "q": "Which of the following lab findings is characteristic of disseminated intravascular coagulation (DIC)?",
+    "opts": [
+      "Increased platelet count",
+      "Prolonged PT and aPTT",
+      "Increased fibrinogen levels",
+      "Decreased D-dimer levels"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 341,
+    "q": "What is the normal range of platelets in adults?",
+    "opts": [
+      "50,000–150,000/μL",
+      "150,000–450,000/μL",
+      "450,000–600,000/μL",
+      "600,000–900,000/μL"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 342,
+    "q": "Blood group antigens are present on which part of the red blood cell?",
+    "opts": [
+      "Nucleus",
+      "Plasma membrane",
+      "Cytoplasm",
+      "Mitochondria"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 343,
+    "q": "Which condition is associated with a \"teardrop\" shape of red blood cells?",
+    "opts": [
+      "Myelofibrosis",
+      "Sickle cell anemia",
+      "Iron deficiency anemia",
+      "Thalassemia"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 344,
+    "q": "What is the universal recipient blood group for red blood cells?",
+    "opts": [
+      "AB Rhesus",
+      "AB negative & Positive",
+      "AB negative",
+      "AB positive"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 345,
+    "q": "Which blood type is considered the universal donor for red blood cells?",
+    "opts": [
+      "Type A",
+      "Type O",
+      "Type O Rhesus D Positive",
+      "Type O Rhesus D Negative"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 346,
+    "q": "The presence of which antigen determines if a blood type is Rh-positive?",
+    "opts": [
+      "A antigen",
+      "B antigen",
+      "Rh(D) antigen",
+      "H antigen"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 347,
+    "q": "What is the basis of the Coombs test in blood serology?",
+    "opts": [
+      "Detecting antigens on red blood cells",
+      "Detecting antibodies against red blood cells",
+      "Measuring hemoglobin concentration",
+      "Determining platelet aggregation"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 348,
+    "q": "What is the primary test to determine a person's blood group?",
+    "opts": [
+      "Peripheral smear",
+      "Agglutination test",
+      "Flow cytometry",
+      "ELISA"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 349,
+    "q": "Which blood group system is most important in transfusion medicine?",
+    "opts": [
+      "ABO system",
+      "Lewis system",
+      "Kell system",
+      "Duffy system"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 350,
+    "q": "Which antibody is naturally found in the plasma of a person with blood group A?",
+    "opts": [
+      "Anti-A",
+      "Anti-B",
+      "Anti-AB",
+      "Anti-Rh"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 351,
+    "q": "What is the role of IgM in blood transfusion reactions?",
+    "opts": [
+      "Crosses the placenta to the fetus",
+      "Mediates immediate hemolytic reactions",
+      "Causes delayed hemolytic reactions",
+      "Neutralizes toxins"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 352,
+    "q": "What is the primary immunoglobulin involved in hemolytic transfusion reactions?",
+    "opts": [
+      "IgA",
+      "IgE",
+      "IgM",
+      "IgG"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 353,
+    "q": "The Bombay blood group (Oh) lacks which of the following antigens?",
+    "opts": [
+      "A antigen",
+      "B antigen",
+      "H antigen",
+      "Rh antigen"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 354,
+    "q": "Rhesus incompatibility during pregnancy can be prevented by administering:",
+    "opts": [
+      "Anti-D immunoglobulin",
+      "Anti-A immunoglobulin",
+      "Vitamin K",
+      "Rho(D) antigen"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 355,
+    "q": "Which of the following tests is used to detect antibodies bound to red blood cells in vivo?",
+    "opts": [
+      "Indirect Coombs test",
+      "Direct Coombs test",
+      "ELISA test",
+      "Agglutination test"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 356,
+    "q": "Which of the following is the most severe and life-threatening reaction during blood transfusion?",
+    "opts": [
+      "Febrile non-hemolytic reaction",
+      "Anaphylactic reaction",
+      "Acute hemolytic reaction",
+      "Delayed hemolytic reaction"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 357,
+    "q": "Which antibodies are naturally present in the serum of a person with blood group B?",
+    "opts": [
+      "Anti-B",
+      "Anti-A",
+      "Anti-A and Anti-B",
+      "Anti-Rh"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 358,
+    "q": "In blood group AB, the plasma naturally contains:",
+    "opts": [
+      "Anti-A antibodies",
+      "Anti-B antibodies",
+      "No AB antibodies",
+      "Both Anti-A and Anti-B antibodies"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 359,
+    "q": "Which blood group can receive plasma from all other groups?",
+    "opts": [
+      "A",
+      "B",
+      "AB",
+      "O"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 360,
+    "q": "What is the purpose of saline washing of red blood cells in blood banking?",
+    "opts": [
+      "To enhance agglutination",
+      "To remove plasma and antibodies",
+      "To improve oxygen transport capacity",
+      "To detect hemoglobin abnormalities"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 361,
+    "q": "The ABO blood group was first discovered by:",
+    "opts": [
+      "Karl Landsteiner",
+      "Paul Ehrlich",
+      "Alexander Fleming",
+      "Robert Koch"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 362,
+    "q": "In which condition would you find a positive Direct Coombs test?",
+    "opts": [
+      "Hemolytic disease of the newborn",
+      "Vitamin B12 deficiency",
+      "Iron deficiency anemia",
+      "Polycythemia vera"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 363,
+    "q": "Which test is used to screen for alloantibodies before a blood transfusion?",
+    "opts": [
+      "Cross-matching test",
+      "Indirect Coombs test",
+      "Direct Coombs test",
+      "Agglutination test"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 364,
+    "q": "Synonym for 'chemical pathology' is:",
+    "opts": [
+      "Hematology",
+      "Clinical biochemistry",
+      "Electrophoresis",
+      "Histopathology"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 365,
+    "q": "Chemical pathology investigates:",
+    "opts": [
+      "Biochemicals in the body",
+      "Water in the body",
+      "Oil in the body",
+      "Bacteria in the body"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 366,
+    "q": "Clinical Biochemistry supports in medicine:",
+    "opts": [
+      "Diagnosis",
+      "Therapy",
+      "Research",
+      "All of the above"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 367,
+    "q": "Chemical Pathology studies the following biochemicals except:",
+    "opts": [
+      "Carbohydrates",
+      "Proteins",
+      "Lipids",
+      "Medicine"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 368,
+    "q": "The plasma pH that is most suitable with human life physiologically is:",
+    "opts": [
+      "6.0 - 8.0",
+      "1.0 - 8.0",
+      "6.0 - 8.45",
+      "7.35–7.45"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 369,
+    "q": "The pH is:",
+    "opts": [
+      "The sodium ion concentration in solution",
+      "Measured by colorimeter",
+      "The same in all body fluid compartments",
+      "Maintained by buffers"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 370,
+    "q": "Which enzyme is primarily responsible for glucose oxidation in the glucose oxidase method?",
+    "opts": [
+      "Glucose-6-phosphatase",
+      "Glucose oxidase",
+      "Hexokinase",
+      "Phosphofructokinase"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 371,
+    "q": "What is the normal fasting blood glucose range for an adult?",
+    "opts": [
+      "70–99 mg/dL (3.9–5.5 mmol/L)",
+      "100–140 mg/dL (5.6–7.8 mmol/L)",
+      "141–199 mg/dL (7.9–11.1 mmol/L)",
+      "≥200 mg/dL (11.1 mmol/L)"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 372,
+    "q": "Which condition is characterized by a fasting glucose level ≥126 mg/dL (7.0 mmol/L)?",
+    "opts": [
+      "Impaired glucose tolerance",
+      "Diabetes mellitus",
+      "Hypoglycemia",
+      "Glycosuria"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 373,
+    "q": "Which method is commonly used to estimate total serum protein?",
+    "opts": [
+      "Biuret method",
+      "Bromocresol green method",
+      "Jaffe reaction",
+      "Folin-Ciocalteu method"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 374,
+    "q": "What does a decreased albumin/globulin (A/G) ratio typically indicate?",
+    "opts": [
+      "Liver disease",
+      "Nephrotic syndrome",
+      "Malnutrition",
+      "All of the above"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 375,
+    "q": "Which test is most specific for detecting glucose in urine?",
+    "opts": [
+      "Benedict's test",
+      "Clinitest",
+      "Glucose oxidase dipstick test",
+      "Sulfosalicylic acid test"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 376,
+    "q": "What is the significance of protein in urine (proteinuria)?",
+    "opts": [
+      "Indicates kidney damage or disease",
+      "Normal finding in healthy individuals",
+      "Reflects dehydration only",
+      "Indicates bacterial infection"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 377,
+    "q": "Which of the following is used to detect ketones in urine?",
+    "opts": [
+      "Sulfosalicylic acid test",
+      "Rothera's test",
+      "Heat coagulation test",
+      "Benedict's test"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 378,
+    "q": "What is the normal pH range of urine?",
+    "opts": [
+      "3.5–5.5",
+      "4.5–8.0",
+      "7.5–9.5",
+      "6.0–9.0"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 379,
+    "q": "What is the principle of the hexokinase method for glucose estimation?",
+    "opts": [
+      "Reduction of copper ions",
+      "Formation of NADPH",
+      "Oxidation of glucose to gluconic acid",
+      "Formation of a colored complex with glucose"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 380,
+    "q": "What is the expected glucose concentration in cerebrospinal fluid (CSF) compared to plasma?",
+    "opts": [
+      "Equal to plasma glucose",
+      "10–20% higher than plasma glucose",
+      "60–70% of plasma glucose",
+      "Absent in normal CSF"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 381,
+    "q": "Which of the following is NOT a cause of hypoglycemia?",
+    "opts": [
+      "Insulinoma",
+      "Addison's disease",
+      "Cushing's syndrome",
+      "Starvation"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 382,
+    "q": "Which glucose tolerance test (GTT) value indicates diabetes mellitus 2 hours after a 75g glucose load?",
+    "opts": [
+      "<140 mg/dL (7.8 mmol/L)",
+      "140–199 mg/dL (7.8–11.1 mmol/L)",
+      "≥200 mg/dL (11.1 mmol/L)",
+      "None of the above"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 383,
+    "q": "Which of the following is a Gram-positive bacterium?",
+    "opts": [
+      "Escherichia coli",
+      "Staphylococcus aureus",
+      "Klebsiella pneumoniae",
+      "Salmonella typhi"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 384,
+    "q": "Which of the following viruses is a double-stranded RNA virus?",
+    "opts": [
+      "Poliovirus",
+      "Rotavirus",
+      "Hepatitis B virus",
+      "Influenza virus"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 385,
+    "q": "The primary mechanism of action of penicillin is to:",
+    "opts": [
+      "Inhibit protein synthesis",
+      "Disrupt cell membrane integrity",
+      "Inhibit cell wall synthesis",
+      "Block DNA replication"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 386,
+    "q": "Which of the following parasites is transmitted by sandflies?",
+    "opts": [
+      "Plasmodium falciparum",
+      "Leishmania donovani",
+      "Trypanosoma cruzi",
+      "Wuchereria bancrofti"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 387,
+    "q": "Which stage of Plasmodium is injected into humans by mosquitoes?",
+    "opts": [
+      "Sporozoite",
+      "Merozoite",
+      "Trophozoite",
+      "Gametocyte"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 388,
+    "q": "The infective stage of Entamoeba histolytica is:",
+    "opts": [
+      "Trophozoite",
+      "Cyst",
+      "Sporozoite",
+      "Oocyst"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 389,
+    "q": "What is the diagnostic stage of Ascaris lumbricoides in stool?",
+    "opts": [
+      "Fertilized egg",
+      "Adult worm",
+      "Larva",
+      "Ova"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 390,
+    "q": "Which of the following is a tissue nematode?",
+    "opts": [
+      "Trichuris trichiura",
+      "Onchocerca volvulus",
+      "Enterobius vermicularis",
+      "Strongyloides stercoralis"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 391,
+    "q": "Which bacterial structure is responsible for adherence to host surfaces?",
+    "opts": [
+      "Flagella",
+      "Capsule",
+      "Pili (Fimbriae)",
+      "Endospores"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 392,
+    "q": "What is the most common cause of hospital-acquired infections related to surgical site and bloodstream infections?",
+    "opts": [
+      "Escherichia coli",
+      "Pseudomonas aeruginosa",
+      "Klebsiella pneumoniae",
+      "Staphylococcus aureus"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 393,
+    "q": "Which of the following organisms causes gas gangrene?",
+    "opts": [
+      "Clostridium tetani",
+      "Clostridium botulinum",
+      "Clostridium perfringens",
+      "Clostridium difficile"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 394,
+    "q": "The bacterial toxin associated with diphtheria is:",
+    "opts": [
+      "Endotoxin",
+      "Neurotoxin",
+      "Exotoxin",
+      "Cytotoxin"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 395,
+    "q": "Which staining technique is used to detect acid-fast bacilli?",
+    "opts": [
+      "Gram stain",
+      "Ziehl-Neelsen stain",
+      "India ink stain",
+      "Giemsa stain"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 396,
+    "q": "Which hepatitis virus is transmitted through the fecal-oral route?",
+    "opts": [
+      "Hepatitis A",
+      "Hepatitis B",
+      "Hepatitis C",
+      "Hepatitis D"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 397,
+    "q": "Botulism is caused by ingestion of:",
+    "opts": [
+      "Endospores",
+      "Preformed toxin",
+      "Vegetative cells",
+      "Bacterial DNA"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 398,
+    "q": "The primary target cell for HIV infection is:",
+    "opts": [
+      "Neutrophils",
+      "CD4+ T cells",
+      "B lymphocytes",
+      "Macrophages"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 399,
+    "q": "Which of the following is a dimorphic fungus?",
+    "opts": [
+      "Candida albicans",
+      "Aspergillus fumigatus",
+      "Histoplasma capsulatum",
+      "Cryptococcus neoformans"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 400,
+    "q": "The vector for Trypanosoma brucei is:",
+    "opts": [
+      "Tsetse fly",
+      "Sandfly",
+      "Reduviid bug",
+      "Anopheles mosquito"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 401,
+    "q": "The main reservoir for Toxoplasma gondii is:",
+    "opts": [
+      "Dogs",
+      "Cats",
+      "Pigs",
+      "Cattle"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 402,
+    "q": "A characteristic feature of malaria caused by Plasmodium falciparum is:",
+    "opts": [
+      "Relapse",
+      "Schizonts in peripheral blood",
+      "Banana-shaped gametocytes",
+      "Pigment-containing macrophages"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 403,
+    "q": "What is the vector for Wuchereria bancrofti?",
+    "opts": [
+      "Blackfly",
+      "Sandfly",
+      "Anopheles mosquito",
+      "Culex mosquito"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 404,
+    "q": "Loa loa is transmitted by:",
+    "opts": [
+      "Tsetse fly",
+      "Sandfly",
+      "Deer fly (Chrysops)",
+      "Blackfly"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 405,
+    "q": "The infective stage of Schistosoma species is:",
+    "opts": [
+      "Cercariae",
+      "Miracidium",
+      "Sporocyst",
+      "Metacercariae"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 406,
+    "q": "The bacterial agent responsible for \"whooping cough\" is:",
+    "opts": [
+      "Bordetella pertussis",
+      "Haemophilus influenzae",
+      "Streptococcus pyogenes",
+      "Moraxella catarrhalis"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 407,
+    "q": "Which of the following is the causative agent of syphilis?",
+    "opts": [
+      "Neisseria gonorrhoeae",
+      "Treponema pallidum",
+      "Chlamydia trachomatis",
+      "Haemophilus ducreyi"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 408,
+    "q": "What is the most common cause of neonatal meningitis?",
+    "opts": [
+      "Listeria monocytogenes",
+      "Group B Streptococcus",
+      "Escherichia coli",
+      "Neisseria meningitidis"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 409,
+    "q": "Rickettsial infections are transmitted by:",
+    "opts": [
+      "Ticks",
+      "Mosquitoes",
+      "Sandflies",
+      "Fleas"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 410,
+    "q": "Which of the following bacteria is catalase-positive?",
+    "opts": [
+      "Streptococcus pneumoniae",
+      "Staphylococcus aureus",
+      "Enterococcus faecalis",
+      "Streptococcus pyogenes"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 411,
+    "q": "Which of the following organisms causes peptic ulcers?",
+    "opts": [
+      "Escherichia coli",
+      "Helicobacter pylori",
+      "Vibrio cholerae",
+      "Campylobacter jejuni"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 412,
+    "q": "The Quellung reaction is used to identify which organism?",
+    "opts": [
+      "Neisseria meningitidis",
+      "Streptococcus pneumoniae",
+      "Haemophilus influenzae",
+      "Klebsiella pneumoniae"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 413,
+    "q": "Which bacterium produces a \"safety pin\" appearance on Gram staining?",
+    "opts": [
+      "Yersinia pestis",
+      "Clostridium tetani",
+      "Bacillus anthracis",
+      "Pseudomonas aeruginosa"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 414,
+    "q": "The causative agent of rheumatic fever is:",
+    "opts": [
+      "Staphylococcus aureus",
+      "Streptococcus pyogenes",
+      "Enterococcus faecalis",
+      "Streptococcus agalactiae"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 415,
+    "q": "Which of the following organisms is not encapsulated?",
+    "opts": [
+      "Streptococcus pneumoniae",
+      "Klebsiella pneumoniae",
+      "Escherichia coli",
+      "Mycobacterium tuberculosis"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 416,
+    "q": "Which medium is used to culture Mycobacterium tuberculosis?",
+    "opts": [
+      "Blood agar",
+      "MacConkey agar",
+      "Lowenstein-Jensen medium",
+      "Chocolate agar"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 417,
+    "q": "Which bacteria are primarily responsible for dental caries?",
+    "opts": [
+      "Streptococcus mutans",
+      "Staphylococcus epidermidis",
+      "Actinomyces israelii",
+      "Streptococcus pneumoniae"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 418,
+    "q": "Which microorganism causes \"blue-green\" pus in infections?",
+    "opts": [
+      "Pseudomonas aeruginosa",
+      "Proteus mirabilis",
+      "Escherichia coli",
+      "Klebsiella pneumoniae"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 419,
+    "q": "Which of the following organisms is urease-positive?",
+    "opts": [
+      "Streptococcus pyogenes",
+      "Proteus mirabilis",
+      "Escherichia coli",
+      "Shigella dysenteriae"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 420,
+    "q": "Which of the following viruses is associated with the development of cervical cancer?",
+    "opts": [
+      "Epstein-Barr virus",
+      "Human papillomavirus (HPV)",
+      "Hepatitis C virus",
+      "Cytomegalovirus"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 421,
+    "q": "Which reagent is used in the Cyanmethemoglobin method?",
+    "opts": [
+      "Drabkin's reagent",
+      "Hydrochloric acid",
+      "Sulfuric acid",
+      "Sodium hydroxide"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 422,
+    "q": "What is the normal hemoglobin range for adult males?",
+    "opts": [
+      "10–12 g/dL",
+      "12–15 g/dL",
+      "13–17 g/dL",
+      "16–20 g/dL"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 423,
+    "q": "In the Sahli's method, hemoglobin is converted into which compound?",
+    "opts": [
+      "Oxyhemoglobin",
+      "Carboxyhemoglobin",
+      "Acid hematin",
+      "Methemoglobin"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 424,
+    "q": "Which instrument is commonly used to measure hemoglobin concentration in the Cyanmethemoglobin method?",
+    "opts": [
+      "Spectrophotometer",
+      "Hemocytometer",
+      "pH meter",
+      "Colorimeter"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 425,
+    "q": "Which wavelength is used to measure hemoglobin in the Cyanmethemoglobin method?",
+    "opts": [
+      "450 nm",
+      "540 nm",
+      "600 nm",
+      "700 nm"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 426,
+    "q": "What is the role of potassium ferricyanide in Drabkin's reagent?",
+    "opts": [
+      "Converts hemoglobin to methemoglobin",
+      "Converts methemoglobin to cyanmethemoglobin",
+      "Acts as a buffer",
+      "Precipitates proteins"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 427,
+    "q": "Which of the following factors can interfere with hemoglobin estimation?",
+    "opts": [
+      "Lipemia",
+      "High WBC count",
+      "Hemolysis",
+      "All of the above"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 428,
+    "q": "Which type of hemoglobin cannot be measured by the Cyanmethemoglobin method?",
+    "opts": [
+      "Oxyhemoglobin",
+      "Carboxyhemoglobin",
+      "Sulfhemoglobin",
+      "Methemoglobin"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 429,
+    "q": "Which anticoagulant is preferred for hemoglobin estimation?",
+    "opts": [
+      "Heparin",
+      "EDTA",
+      "Sodium citrate",
+      "Potassium oxalate"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 430,
+    "q": "What is the principle of the Cyanmethemoglobin method?",
+    "opts": [
+      "Hemoglobin is converted into acid hematin and compared with a standard",
+      "Hemoglobin is converted into cyanmethemoglobin, which is measured at 540 nm",
+      "Hemoglobin is precipitated and weighed",
+      "Hemoglobin is estimated by its color intensity"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 431,
+    "q": "Which of the following methods is the simplest and quickest but least accurate for hemoglobin estimation?",
+    "opts": [
+      "Sahli's method",
+      "Tallquist method",
+      "Cyanmethemoglobin method",
+      "Gasometric method"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 432,
+    "q": "What is the function of potassium cyanide in Drabkin's reagent?",
+    "opts": [
+      "Converts methemoglobin to cyanmethemoglobin",
+      "Acts as a buffer",
+      "Destroys RBCs",
+      "Enhances the color reaction"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 433,
+    "q": "Which condition can cause falsely increased hemoglobin levels?",
+    "opts": [
+      "Hemodilution",
+      "Dehydration",
+      "Anemia",
+      "Pregnancy"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 434,
+    "q": "Which method is used for hemoglobin estimation in blood donation screening?",
+    "opts": [
+      "Sahli's method",
+      "Cyanmethemoglobin method",
+      "Copper sulfate method",
+      "Gasometric method"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 435,
+    "q": "Which of the following hemoglobins has the highest oxygen affinity?",
+    "opts": [
+      "HbA",
+      "HbA2",
+      "HbF",
+      "HbS"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 436,
+    "q": "In Sahli's method, what is used to convert hemoglobin to acid hematin?",
+    "opts": [
+      "Sulfuric acid",
+      "Hydrochloric acid",
+      "Acetic acid",
+      "Nitric acid"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 437,
+    "q": "Which of the following hemoglobin variants is most common in sickle cell disease?",
+    "opts": [
+      "HbA",
+      "HbF",
+      "HbS",
+      "HbC"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 438,
+    "q": "What is the primary purpose of hemoglobin estimation in clinical practice?",
+    "opts": [
+      "Diagnosis of infections",
+      "Monitoring anemia and blood disorders",
+      "Detecting blood clotting disorders",
+      "Measuring blood pressure"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 439,
+    "q": "What is the primary purpose of a thin blood film in hematology?",
+    "opts": [
+      "To measure blood glucose levels",
+      "To evaluate blood cell morphology",
+      "To determine blood clotting time",
+      "To assess kidney function"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 440,
+    "q": "Which stain is commonly used for preparing a thin blood film?",
+    "opts": [
+      "Gram stain",
+      "Leishman stain",
+      "Acid-fast stain",
+      "Lugol's iodine"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 441,
+    "q": "The best area for microscopic examination in a thin blood film is:",
+    "opts": [
+      "The thickest part of the smear",
+      "The tail end of the smear",
+      "The feathered edge",
+      "The middle of the smear"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 442,
+    "q": "Which of the following is NOT an advantage of a thin blood film?",
+    "opts": [
+      "Provides detailed morphology of blood cells",
+      "Helps in identifying parasites like Plasmodium",
+      "Allows for easy RBC count estimation",
+      "Detects platelet aggregation"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 443,
+    "q": "Which of the following errors can affect the quality of a thin blood film?",
+    "opts": [
+      "Using an incorrect anticoagulant",
+      "Spreading the film too quickly",
+      "Using a very low-powered microscope",
+      "Staining for too long"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 444,
+    "q": "Packed Cell Volume (PCV) is also known as:",
+    "opts": [
+      "Hemoglobin concentration",
+      "Hematocrit",
+      "Erythrocyte sedimentation rate (ESR)",
+      "Reticulocyte count"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 445,
+    "q": "What is the normal PCV range for adult males?",
+    "opts": [
+      "20-30%",
+      "35-45%",
+      "40-54%",
+      "55-65%"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 446,
+    "q": "Which method is commonly used to measure PCV?",
+    "opts": [
+      "Neubauer chamber method",
+      "Westergren method",
+      "Microhematocrit method",
+      "Coagulation assay"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 447,
+    "q": "Why is it important to seal the capillary tube before centrifugation in PCV determination?",
+    "opts": [
+      "To prevent contamination",
+      "To avoid evaporation of blood",
+      "To prevent blood spillage",
+      "To allow plasma to settle faster"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 448,
+    "q": "Which of the following best describes the ideal thickness of a thin blood film?",
+    "opts": [
+      "Blood should cover the entire slide evenly",
+      "The smear should have a thick center and a thin edge",
+      "Blood cells should be evenly distributed without overlapping",
+      "The smear should be thick for better observation"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 449,
+    "q": "Which blood disorder can be diagnosed using a thin blood film?",
+    "opts": [
+      "Diabetes mellitus",
+      "Sickle cell anemia",
+      "Hypertension",
+      "Kidney disease"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 450,
+    "q": "Which of the following conditions can be detected using a thin blood film?",
+    "opts": [
+      "Plasmodium infection (malaria)",
+      "Leukemia",
+      "Iron deficiency anemia",
+      "All of the above"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 451,
+    "q": "What is the purpose of fixing a thin blood film with methanol before staining?",
+    "opts": [
+      "To remove excess blood from the slide",
+      "To prevent the smear from drying too quickly",
+      "To preserve cell morphology and prevent washing off during staining",
+      "To enhance the color of the stain"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 452,
+    "q": "What is the recommended angle for spreading a thin blood film using a spreader slide?",
+    "opts": [
+      "15°",
+      "30°",
+      "45°",
+      "60°"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 453,
+    "q": "How long is the recommended centrifugation time for PCV determination using the microhematocrit method?",
+    "opts": [
+      "1 minute",
+      "5 minutes",
+      "10 minutes",
+      "15 minutes"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 454,
+    "q": "Which component of blood settles at the bottom of the capillary tube after centrifugation in PCV determination?",
+    "opts": [
+      "Plasma",
+      "White blood cells",
+      "Red blood cells",
+      "Platelets"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 455,
+    "q": "Increased PCV value is usually seen in which condition?",
+    "opts": [
+      "Dehydration",
+      "Anemia",
+      "Liver disease",
+      "Hemorrhage"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 456,
+    "q": "Which instrument is used to read the PCV result from a microhematocrit tube?",
+    "opts": [
+      "Hemocytometer",
+      "Spectrophotometer",
+      "Microhematocrit reader",
+      "Blood gas analyzer"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 457,
+    "q": "What is the function of the buffy coat observed in the PCV tube after centrifugation?",
+    "opts": [
+      "It indicates platelet aggregation",
+      "It contains white blood cells and platelets",
+      "It separates plasma from red blood cells",
+      "It measures hemoglobin concentration"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 458,
+    "q": "Which of these conditions can cause a falsely low PCV reading?",
+    "opts": [
+      "Improper mixing of the blood sample",
+      "Hemolysis of red blood cells",
+      "Overfilling the microhematocrit tube",
+      "Excessive plasma in the sample"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 459,
+    "q": "Why is PCV an important test in clinical diagnosis?",
+    "opts": [
+      "It helps determine hydration status",
+      "It assists in diagnosing anemia and polycythemia",
+      "It is useful in monitoring blood loss or fluid therapy",
+      "All of the above"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 460,
+    "q": "Which of the following conditions can cause an increase in both PCV and hemoglobin concentration?",
+    "opts": [
+      "Blood loss",
+      "Polycythemia vera",
+      "Chronic kidney disease",
+      "Hemolytic anemia"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 461,
+    "q": "Which of the following biochemical tests is used to differentiate Staphylococcus aureus from other Staphylococcus species?",
+    "opts": [
+      "Coagulase test",
+      "Catalase test",
+      "Oxidase test",
+      "Urease test"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 462,
+    "q": "The Indole test is used to detect the ability of bacteria to produce which compound?",
+    "opts": [
+      "Ammonia",
+      "Hydrogen sulfide",
+      "Tryptophanase",
+      "Indole"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 463,
+    "q": "Which of the following bacteria gives a positive urease test?",
+    "opts": [
+      "Escherichia coli",
+      "Proteus mirabilis",
+      "Streptococcus pyogenes",
+      "Salmonella typhi"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 464,
+    "q": "The Voges-Proskauer (VP) test is used to detect the production of which metabolic end product?",
+    "opts": [
+      "Indole",
+      "Acetoin",
+      "Hydrogen sulfide",
+      "Lactose"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 465,
+    "q": "The oxidase test is used to identify bacteria that produce which enzyme?",
+    "opts": [
+      "Cytochrome oxidase",
+      "Urease",
+      "Catalase",
+      "β-lactamase"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 466,
+    "q": "What color change indicates a positive citrate test?",
+    "opts": [
+      "Green to blue",
+      "Yellow to pink",
+      "Red to yellow",
+      "No color change"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 467,
+    "q": "Which test is used to differentiate Salmonella from Shigella?",
+    "opts": [
+      "Triple Sugar Iron (TSI) test",
+      "Indole test",
+      "Catalase test",
+      "Urease test"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 468,
+    "q": "Positive methyl red (MR) test indicates the production of which end product?",
+    "opts": [
+      "Mixed acids",
+      "Acetoin",
+      "Hydrogen peroxide",
+      "Ammonia"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 469,
+    "q": "Which of the following organisms is oxidase-positive?",
+    "opts": [
+      "Escherichia coli",
+      "Pseudomonas aeruginosa",
+      "Salmonella typhi",
+      "Klebsiella pneumoniae"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 470,
+    "q": "Which biochemical test is used to differentiate Enterococcus from Streptococcus?",
+    "opts": [
+      "Bile esculin test",
+      "Coagulase test",
+      "Indole test",
+      "TSI test"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 471,
+    "q": "What is the primary stain used in Gram staining?",
+    "opts": [
+      "Crystal violet",
+      "Safranin",
+      "Methylene blue",
+      "Malachite green"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 472,
+    "q": "What is the purpose of Gram's iodine in the Gram stain procedure?",
+    "opts": [
+      "Decolorization",
+      "Counterstaining",
+      "Mordant",
+      "Fixation"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 473,
+    "q": "Which reagent is used as the decolorizer in Gram staining?",
+    "opts": [
+      "Acetone-alcohol",
+      "Safranin",
+      "Carbol fuchsin",
+      "Iodine"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 474,
+    "q": "What is the main structural difference between Gram-positive and Gram-negative bacteria?",
+    "opts": [
+      "Presence of a nucleus",
+      "Thickness of the peptidoglycan layer",
+      "Presence of a flagellum",
+      "Shape of the bacteria"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 475,
+    "q": "Which of the following bacteria is Gram-positive?",
+    "opts": [
+      "Escherichia coli",
+      "Salmonella typhi",
+      "Staphylococcus aureus",
+      "Pseudomonas aeruginosa"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 476,
+    "q": "What happens if the decolorization step is skipped during Gram staining?",
+    "opts": [
+      "Gram-positive and Gram-negative bacteria will both appear purple",
+      "Gram-negative bacteria will appear pink",
+      "Gram-positive bacteria will appear pink",
+      "The bacteria will not be visible"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 477,
+    "q": "What is the function of the counterstain (safranin) in Gram staining?",
+    "opts": [
+      "Fix the primary stain",
+      "Stain Gram-negative bacteria",
+      "Act as a mordant",
+      "Strengthen the peptidoglycan layer"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 478,
+    "q": "What is the major component of the Gram-negative outer membrane?",
+    "opts": [
+      "Peptidoglycan",
+      "Lipopolysaccharide (LPS)",
+      "Teichoic acid",
+      "Mycolic acid"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 479,
+    "q": "Which of the following factors can cause a false Gram-negative result?",
+    "opts": [
+      "Over-decolorization",
+      "Use of old bacterial culture",
+      "Excessive washing",
+      "All of the above"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 480,
+    "q": "Which bacterial genus is known to be Gram-variable?",
+    "opts": [
+      "Streptococcus",
+      "Mycobacterium",
+      "Clostridium",
+      "Bacillus"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 481,
+    "q": "What is the function of peptidoglycan in bacterial cell walls?",
+    "opts": [
+      "Energy production",
+      "DNA replication",
+      "Structural support and protection",
+      "Protein synthesis"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 482,
+    "q": "Which of the following instruments is used to measure the absorbance of a solution at a specific wavelength?",
+    "opts": [
+      "pH meter",
+      "Centrifuge",
+      "Spectrophotometer",
+      "Autoclave"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 483,
+    "q": "Which laboratory instrument is used to maintain a controlled environment for the growth of microorganisms?",
+    "opts": [
+      "Water bath",
+      "Incubator",
+      "Hot air oven",
+      "Spectrophotometer"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 484,
+    "q": "Hemocytometer is primarily used for:",
+    "opts": [
+      "Measuring hemoglobin concentration",
+      "Counting blood cells",
+      "Determining blood clotting time",
+      "Analyzing serum electrolytes"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 485,
+    "q": "Spectrophotometer operates on the principle of:",
+    "opts": [
+      "Absorption of light at different wavelengths",
+      "Centrifugal force separation",
+      "pH measurement of solutions",
+      "Conductivity of solutions"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 486,
+    "q": "What is the role of a water bath in a laboratory?",
+    "opts": [
+      "To dry glassware",
+      "To heat samples at a constant temperature",
+      "To sterilize laboratory tools",
+      "To measure absorbance"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 487,
+    "q": "What is the primary purpose of a thick film in malaria microscopy?",
+    "opts": [
+      "To detect malaria parasites with higher sensitivity",
+      "To assess the morphology of parasites more clearly",
+      "To count white blood cells accurately",
+      "To determine the parasite species with high precision"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 488,
+    "q": "Why is the thick film dehemoglobinized before staining?",
+    "opts": [
+      "To increase contrast for better visibility of parasites",
+      "To prevent the slide from drying out",
+      "To allow better differentiation of white blood cells",
+      "To preserve red blood cells"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 489,
+    "q": "What is the main advantage of thick film over thin film in malaria microscopy?",
+    "opts": [
+      "Provides better parasite species identification",
+      "Requires less time for examination",
+      "Allows detection of low parasite densities",
+      "Preserves red blood cell morphology"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 490,
+    "q": "How many microscopic fields should be examined in a thick film before declaring a slide negative for malaria parasites?",
+    "opts": [
+      "10 fields",
+      "50 fields",
+      "100 fields",
+      "200 fields"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 491,
+    "q": "What is the typical magnification used to examine a thick film under a microscope?",
+    "opts": [
+      "10x objective",
+      "40x objective",
+      "100x oil immersion objective",
+      "4x scanning objective"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 492,
+    "q": "In thick film microscopy, which of the following features helps in identifying Plasmodium falciparum?",
+    "opts": [
+      "Presence of Schüffner's dots",
+      "Multiple ring forms in a single red blood cell",
+      "Presence of mature schizonts in peripheral blood",
+      "Presence of trophozoites with amoeboid appearance"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 493,
+    "q": "What is a common cause of poor-quality thick film slides?",
+    "opts": [
+      "Using too much stain",
+      "Allowing the blood film to dry too quickly",
+      "Using a very thin layer of blood",
+      "Washing the slide too much during staining"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 494,
+    "q": "What is the ideal thickness of a properly prepared thick film?",
+    "opts": [
+      "Blood should cover half the slide",
+      "The film should be thin enough to read a newspaper through it",
+      "The film should be thick enough to obscure the slide completely",
+      "The film should be just thick enough to leave a dense layer of RBCs after drying"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 495,
+    "q": "What should be avoided when drying a thick film?",
+    "opts": [
+      "Drying in direct sunlight",
+      "Allowing it to air dry at room temperature",
+      "Drying it for at least one hour",
+      "Placing the slide in a humid environment"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 496,
+    "q": "Why is methanol not used for fixing thick films?",
+    "opts": [
+      "It destroys the malaria parasites",
+      "It prevents proper staining of parasites",
+      "It fixes red blood cells, making parasite detection difficult",
+      "It causes excessive dehydration of the film"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 497,
+    "q": "Which of the following is an example of a selective culture medium?",
+    "opts": [
+      "Nutrient agar",
+      "Blood agar",
+      "MacConkey agar",
+      "Chocolate agar"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 498,
+    "q": "Which of the following media is used for the isolation of Mycobacterium tuberculosis?",
+    "opts": [
+      "Thiosulfate-citrate-bile salts-sucrose (TCBS) agar",
+      "Löwenstein-Jensen (LJ) medium",
+      "MacConkey agar",
+      "Mannitol salt agar"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 499,
+    "q": "Differential culture medium is used to:",
+    "opts": [
+      "Differentiate between two or more types of bacteria based on biochemical properties",
+      "Selectively inhibit the growth of certain bacteria",
+      "Enrich the growth of fastidious bacteria",
+      "None of the above"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 500,
+    "q": "What is the function of blood in blood agar?",
+    "opts": [
+      "Provides nutrients",
+      "Differentiates bacteria based on hemolysis",
+      "Both A and B",
+      "Inhibits Gram-positive bacteria"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 501,
+    "q": "Mannitol salt agar (MSA) is selective for:",
+    "opts": [
+      "Escherichia coli",
+      "Streptococcus pyogenes",
+      "Staphylococcus aureus",
+      "Pseudomonas aeruginosa"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 502,
+    "q": "MacConkey agar differentiates between:",
+    "opts": [
+      "Gram-positive and Gram-negative bacteria",
+      "Lactose fermenters and non-lactose fermenters",
+      "Spore-forming and non-spore-forming bacteria",
+      "Aerobic and anaerobic bacteria"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 503,
+    "q": "Which of the following is an example of an enrichment medium?",
+    "opts": [
+      "Chocolate agar",
+      "Nutrient agar",
+      "Selenite F broth",
+      "MacConkey agar"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 504,
+    "q": "Sabouraud dextrose agar (SDA) is primarily used for the isolation of:",
+    "opts": [
+      "Viruses",
+      "Fungi",
+      "Anaerobic bacteria",
+      "Protozoa"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 505,
+    "q": "Which medium is best suited for the culture of fastidious organisms like Haemophilus influenzae?",
+    "opts": [
+      "MacConkey agar",
+      "Chocolate agar",
+      "Blood agar",
+      "Nutrient agar"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 506,
+    "q": "What is the main purpose of transport media?",
+    "opts": [
+      "To promote bacterial growth",
+      "To inhibit the growth of contaminants",
+      "To preserve microorganisms during transport",
+      "To selectively isolate certain bacteria"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 507,
+    "q": "Which of the following is an example of a reducing medium used for anaerobic bacteria?",
+    "opts": [
+      "MacConkey agar",
+      "Thioglycolate broth",
+      "Sabouraud dextrose agar",
+      "Blood agar"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 508,
+    "q": "What is the main selective agent in MacConkey agar?",
+    "opts": [
+      "Crystal violet and bile salts",
+      "Sodium chloride",
+      "Potassium tellurite",
+      "Sheep blood"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 509,
+    "q": "Which culture medium is specifically used for the isolation of Vibrio species?",
+    "opts": [
+      "Thayer-Martin agar",
+      "Thiosulfate-citrate-bile salts-sucrose (TCBS) agar",
+      "Löwenstein-Jensen medium",
+      "Xylose lysine deoxycholate (XLD) agar"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 510,
+    "q": "Which component in Mannitol Salt Agar (MSA) allows it to be selective for Staphylococcus species?",
+    "opts": [
+      "Mannitol",
+      "7.5% NaCl",
+      "Crystal violet",
+      "Bile salts"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 511,
+    "q": "The primary use of Cystine-Tellurite Blood Agar (CTBA) is for the isolation of:",
+    "opts": [
+      "Corynebacterium diphtheriae",
+      "Mycobacterium tuberculosis",
+      "Neisseria gonorrhoeae",
+      "Streptococcus pneumoniae"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 512,
+    "q": "What type of culture medium is Stuart's transport medium?",
+    "opts": [
+      "Selective medium",
+      "Differential medium",
+      "Enrichment medium",
+      "Transport medium"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 513,
+    "q": "Bordet-Gengou agar is used to isolate:",
+    "opts": [
+      "Neisseria meningitidis",
+      "Bordetella pertussis",
+      "Clostridium difficile",
+      "Campylobacter jejuni"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 514,
+    "q": "Which of the following media is best suited for the growth of fungi?",
+    "opts": [
+      "MacConkey agar",
+      "Thayer-Martin agar",
+      "Sabouraud dextrose agar",
+      "Nutrient broth"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 515,
+    "q": "What is the main purpose of charcoal in transport media?",
+    "opts": [
+      "To support bacterial growth",
+      "To neutralize bacterial toxins",
+      "To enhance bacterial motility",
+      "To act as a color indicator"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 516,
+    "q": "Who developed the Gram staining technique?",
+    "opts": [
+      "Robert Koch",
+      "Hans Christian Gram",
+      "Louis Pasteur",
+      "Alexander Fleming"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 517,
+    "q": "What is the primary stain used in Gram staining?",
+    "opts": [
+      "Crystal violet",
+      "Safranin",
+      "Iodine",
+      "Methylene blue"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 518,
+    "q": "In uncontrolled diabetes mellitus, which ketone body is found in the highest concentration in blood?",
+    "opts": [
+      "Acetone",
+      "Acetoacetate",
+      "Beta-hydroxybutyrate",
+      "Pyruvate"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 519,
+    "q": "The normal reference range of fasting blood glucose is:",
+    "opts": [
+      "2.5 – 4.5 mmol/L",
+      "3.9 – 5.8 mmol/L",
+      "7.0 – 9.5 mmol/L",
+      "9.0 – 11.0 mmol/L"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 520,
+    "q": "Patient with jaundice has a total bilirubin of 8 mg/dL, with direct bilirubin of 6 mg/dL. The most likely cause is:",
+    "opts": [
+      "Hemolytic anemia",
+      "Hepatic cirrhosis",
+      "Obstructive jaundice",
+      "Gilbert's syndrome"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 521,
+    "q": "Which of the following is the most sensitive marker of myocardial infarction?",
+    "opts": [
+      "Creatine kinase-MB (CK-MB)",
+      "Troponin I",
+      "Lactate dehydrogenase (LDH)",
+      "Myoglobin"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 522,
+    "q": "The primary buffering system of the Blood (extracellular):",
+    "opts": [
+      "Hemoglobin buffer system",
+      "Phosphate buffer system",
+      "Bicarbonate-carbonic acid buffer system",
+      "Protein buffer system"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 523,
+    "q": "A patient with chronic kidney disease is likely to have:",
+    "opts": [
+      "Hypercalcemia and hypophosphatemia",
+      "Hypocalcemia and hyperphosphatemia",
+      "Hypernatremia and hypokalemia",
+      "Hypophosphatemia and hypermagnesemia"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 524,
+    "q": "In metabolic acidosis with a normal anion gap, the most likely cause is:",
+    "opts": [
+      "Lactic acidosis",
+      "Diabetic ketoacidosis",
+      "Renal tubular acidosis",
+      "Methanol poisoning"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 525,
+    "q": "Which protein is mainly responsible for maintaining oncotic pressure in plasma?",
+    "opts": [
+      "Fibrinogen",
+      "Albumin",
+      "Globulin",
+      "Transferrin"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 526,
+    "q": "The major cation in extracellular fluid is:",
+    "opts": [
+      "Sodium",
+      "Potassium",
+      "Calcium",
+      "Magnesium"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 527,
+    "q": "Which of the following enzymes is commonly used as a marker of liver function?",
+    "opts": [
+      "Amylase",
+      "Alkaline phosphatase (ALP)",
+      "Creatine kinase (CK)",
+      "Lipase"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 528,
+    "q": "Which of the following conditions is associated with increased anion gap metabolic acidosis?",
+    "opts": [
+      "Diarrhea",
+      "Renal tubular acidosis",
+      "Lactic acidosis",
+      "Addison's disease"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 529,
+    "q": "The main organ responsible for the metabolism of ammonia is:",
+    "opts": [
+      "Kidney",
+      "Liver",
+      "Pancreas",
+      "Intestine"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 530,
+    "q": "In nephrotic syndrome, which of the following findings is characteristic?",
+    "opts": [
+      "Hypoalbuminemia",
+      "Hypercalcemia",
+      "Hypernatremia",
+      "Hyperproteinemia"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 531,
+    "q": "Which of the following is the most common cause of hypercalcemia?",
+    "opts": [
+      "Hypoparathyroidism",
+      "Vitamin D deficiency",
+      "Primary hyperparathyroidism",
+      "Chronic kidney disease"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 532,
+    "q": "The normal reference range for serum potassium is:",
+    "opts": [
+      "1.5 – 2.5 mmol/L",
+      "3.5 – 5.0 mmol/L",
+      "5.5 – 7.0 mmol/L",
+      "7.5 – 9.0 mmol/L"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 533,
+    "q": "Patient presents with muscle weakness, arrhythmias, and ECG changes showing peaked T waves. The most likely electrolyte disturbance is:",
+    "opts": [
+      "Hypercalcemia",
+      "Hyperkalemia",
+      "Hypernatremia",
+      "Hypokalemia"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 534,
+    "q": "In a patient with metabolic alkalosis, which of the following is the most likely cause?",
+    "opts": [
+      "Diarrhea",
+      "Vomiting",
+      "Lactic acidosis",
+      "Diabetic ketoacidosis"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 535,
+    "q": "Which type of white blood cell is the most abundant in normal blood?",
+    "opts": [
+      "Lymphocytes",
+      "Monocytes",
+      "Neutrophils",
+      "Eosinophils"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 536,
+    "q": "Which enzyme is most specific for liver damage?",
+    "opts": [
+      "Amylase",
+      "Creatine kinase (CK)",
+      "Alanine aminotransferase (ALT)",
+      "Alkaline phosphatase (ALP)"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 537,
+    "q": "Immunoglobulin G (IgG) is the predominant antibody in:",
+    "opts": [
+      "Mucosal secretions",
+      "The primary immune response",
+      "The secondary immune response",
+      "Allergic reactions"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 538,
+    "q": "The Western blot test is used to confirm which infection?",
+    "opts": [
+      "Hepatitis B",
+      "Syphilis",
+      "HIV",
+      "Tuberculosis"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 539,
+    "q": "Hematoxylin stains which cellular component blue?",
+    "opts": [
+      "Cytoplasm",
+      "Collagen",
+      "Nuclei",
+      "Lipids"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 540,
+    "q": "The fixative most commonly used for histopathological specimens is:",
+    "opts": [
+      "Bouin's solution",
+      "Glutaraldehyde",
+      "Formalin",
+      "Ethanol"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 541,
+    "q": "The infective stage of Plasmodium species in humans is:",
+    "opts": [
+      "Trophozoite",
+      "Schizont",
+      "Sporozoite",
+      "Merozoite"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 542,
+    "q": "The diagnostic stage of Entamoeba histolytica in stool samples is:",
+    "opts": [
+      "Cyst",
+      "Trophozoite",
+      "Oocyst",
+      "Sporozoite"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 543,
+    "q": "The most serious transfusion reaction occurs due to incompatibility of:",
+    "opts": [
+      "Rh factor",
+      "ABO blood group",
+      "Kell antigen",
+      "Duffy antigen"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 544,
+    "q": "The presence of red blood cell casts in urine is indicative of:",
+    "opts": [
+      "Cystitis",
+      "Nephrotic syndrome",
+      "Glomerulonephritis",
+      "Diabetes mellitus"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 545,
+    "q": "Which of the following is a normal finding in urine?",
+    "opts": [
+      "Glucose",
+      "Ketones",
+      "Proteins",
+      "Urobilinogen"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 546,
+    "q": "Hepatitis B virus (HBV) belongs to which virus family?",
+    "opts": [
+      "Flaviviridae",
+      "Herpesviridae",
+      "Hepadnaviridae",
+      "Picornaviridae"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 547,
+    "q": "The Epstein-Barr virus (EBV) is primarily associated with:",
+    "opts": [
+      "Hepatitis",
+      "Infectious mononucleosis",
+      "Poliomyelitis",
+      "Dengue fever"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 548,
+    "q": "The main component of fungal cell walls is:",
+    "opts": [
+      "Peptidoglycan",
+      "Chitin",
+      "Cellulose",
+      "Lipopolysaccharide"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 549,
+    "q": "The enzyme responsible for breaking down lactose is:",
+    "opts": [
+      "Amylase",
+      "Lactase",
+      "Sucrase",
+      "Maltase"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 550,
+    "q": "Which of the following is NOT a spectrophotometric technique?",
+    "opts": [
+      "Absorption spectrophotometry",
+      "Fluorometry",
+      "Mass spectrometry",
+      "PCR"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 551,
+    "q": "The primary function of a hemocytometer is to:",
+    "opts": [
+      "Measure hemoglobin levels",
+      "Count blood cells manually",
+      "Separate plasma from blood",
+      "Detect bacterial infections"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 552,
+    "q": "The nitrogenous bases found in DNA include all EXCEPT:",
+    "opts": [
+      "Adenine",
+      "Uracil",
+      "Thymine",
+      "Guanine"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 553,
+    "q": "The presence of nitrites in urine is an indication of:",
+    "opts": [
+      "Liver disease",
+      "Urinary tract infection (UTI)",
+      "Kidney stones",
+      "Diabetes mellitus"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 554,
+    "q": "The test used to detect the presence of ketones in urine is:",
+    "opts": [
+      "Benedict's test",
+      "Sulfosalicylic acid test",
+      "Rothera's test",
+      "Clinitest"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 555,
+    "q": "Rh incompatibility can cause which condition in newborns?",
+    "opts": [
+      "Thrombocytopenia",
+      "Hemolytic disease of the newborn (HDN)",
+      "Aplastic anemia",
+      "Leukemia"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 556,
+    "q": "The test commonly used for diagnosing HIV is:",
+    "opts": [
+      "Widal test",
+      "ELISA",
+      "VDRL test",
+      "Wright's test"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 557,
+    "q": "Which of the following is the main coagulation factor in the extrinsic pathway?",
+    "opts": [
+      "Factor VIII",
+      "Factor X",
+      "Factor VII",
+      "Factor XII"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 558,
+    "q": "Prothrombin time (PT) is used to assess the function of:",
+    "opts": [
+      "Intrinsic pathway",
+      "Extrinsic pathway",
+      "Fibrinolytic system",
+      "Platelet aggregation"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 559,
+    "q": "Patient presents with polyuria, polydipsia, and weight loss. Laboratory tests show hyperglycemia. What is the most likely diagnosis?",
+    "opts": [
+      "Hypoglycemia",
+      "Diabetes mellitus",
+      "Addison's disease",
+      "Hyperthyroidism"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 560,
+    "q": "Which of the following enzymes is primarily responsible for the breakdown of triglycerides in adipose tissue?",
+    "opts": [
+      "Lipoprotein lipase",
+      "Amylase",
+      "Trypsin",
+      "Lactase"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 561,
+    "q": "In metabolic acidosis, which of the following is expected?",
+    "opts": [
+      "Increased blood pH",
+      "Decreased bicarbonate (HCO₃⁻)",
+      "Increased carbon dioxide (CO₂)",
+      "Increased potassium excretion"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 562,
+    "q": "Which of the following is the primary function of albumin in the blood?",
+    "opts": [
+      "Oxygen Transport",
+      "Immune defense",
+      "Maintenance of oncotic pressure",
+      "Blood clotting"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 563,
+    "q": "Which hormone is responsible for increasing blood calcium levels?",
+    "opts": [
+      "Insulin",
+      "Calcitonin",
+      "Parathyroid hormone (PTH)",
+      "Thyroxine"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 564,
+    "q": "Which of the following is NOT a cause of hyperkalemia?",
+    "opts": [
+      "Acute kidney injury",
+      "Addison's disease",
+      "Insulin overdose",
+      "Rhabdomyolysis"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 565,
+    "q": "Urea is primarily produced in which organ?",
+    "opts": [
+      "Kidney",
+      "Liver",
+      "Pancreas",
+      "Spleen"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 566,
+    "q": "What is the normal fasting blood glucose range?",
+    "opts": [
+      "40–70 mg/dL",
+      "70–99 mg/dL",
+      "100–140 mg/dL",
+      "140–180 mg/dL"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 567,
+    "q": "Which of the following is the major extracellular cation?",
+    "opts": [
+      "Potassium",
+      "Sodium",
+      "Calcium",
+      "Magnesium"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 568,
+    "q": "Which of the following is the major buffer system in the Cells (intracellular, renal tubules)?",
+    "opts": [
+      "Phosphate buffer",
+      "Bicarbonate-carbonic acid buffer",
+      "Protein buffer",
+      "Hemoglobin buffer"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 569,
+    "q": "The major site of bilirubin conjugation is:",
+    "opts": [
+      "Kidney",
+      "Spleen",
+      "Liver",
+      "Bone marrow"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 570,
+    "q": "Hyperkalemia refers to an increase in:",
+    "opts": [
+      "Calcium levels",
+      "Sodium levels",
+      "Potassium levels",
+      "Chloride levels"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 571,
+    "q": "The enzyme responsible for breaking down triglycerides in adipose tissue is:",
+    "opts": [
+      "Lipase",
+      "Amylase",
+      "Trypsin",
+      "Pepsin"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 572,
+    "q": "Which of the following conditions is associated with metabolic acidosis?",
+    "opts": [
+      "Vomiting",
+      "Diabetic ketoacidosis",
+      "Hyperventilation",
+      "Hypokalemia"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 573,
+    "q": "The major storage form of iron in the body is:",
+    "opts": [
+      "Transferrin",
+      "Ferritin",
+      "Hemoglobin",
+      "Myoglobin"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 574,
+    "q": "Which reagent is used in the Benedict's test for reducing sugars?",
+    "opts": [
+      "Fehling's solution",
+      "Barfoed's reagent",
+      "Copper sulfate solution",
+      "Benedict's reagent"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 575,
+    "q": "The Biuret test is used to detect the presence of:",
+    "opts": [
+      "Carbohydrates",
+      "Proteins",
+      "Lipids",
+      "Nucleic acids"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 576,
+    "q": "Positive Seliwanoff's test indicates the presence of:",
+    "opts": [
+      "Glucose",
+      "Fructose",
+      "Galactose",
+      "Maltose"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 577,
+    "q": "Which of the following biochemical tests is used to detect lipids?",
+    "opts": [
+      "Ninhydrin test",
+      "Sudan III test",
+      "Millon's test",
+      "Iodine test"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 578,
+    "q": "The reagent used in the Molisch test for carbohydrates is:",
+    "opts": [
+      "Sulfuric acid and α-naphthol",
+      "Fehling's reagent",
+      "Benedict's solution",
+      "Barfoed's reagent"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 579,
+    "q": "The iodine test is used to detect:",
+    "opts": [
+      "Reducing sugars",
+      "Proteins",
+      "Starch",
+      "Lipids"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 580,
+    "q": "In the Ninhydrin test, the presence of free amino acids is indicated by what color change?",
+    "opts": [
+      "Red",
+      "Purple",
+      "Blue",
+      "Yellow"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 581,
+    "q": "Which biochemical test is used to differentiate between reducing and non-reducing sugars?",
+    "opts": [
+      "Benedict's test",
+      "Iodine test",
+      "Barfoed's test",
+      "Biuret test"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 582,
+    "q": "Which biochemical test is specific for tryptophan-containing proteins?",
+    "opts": [
+      "Xanthoproteic test",
+      "Biuret test",
+      "Molisch test",
+      "Sudan III test"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 583,
+    "q": "What is the main component of Fehling's solution that reacts with reducing sugars?",
+    "opts": [
+      "Copper(II) sulfate",
+      "Silver nitrate",
+      "Ammonium hydroxide",
+      "Lead acetate"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 584,
+    "q": "Which biochemical test is used to detect ketone bodies in urine?",
+    "opts": [
+      "Rothera's test",
+      "Benedict's test",
+      "Biuret test",
+      "Sudan III test"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 585,
+    "q": "The presence of bile pigments in urine can be detected using:",
+    "opts": [
+      "Fouchet's test",
+      "Benzidine test",
+      "Rothera's test",
+      "Sulkowitch's test"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 586,
+    "q": "The color produced in the Biuret test for proteins is:",
+    "opts": [
+      "Blue",
+      "Red",
+      "Violet",
+      "Green"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 587,
+    "q": "What is the main purpose of the Barfoed's test?",
+    "opts": [
+      "To differentiate monosaccharides from disaccharides",
+      "To detect proteins",
+      "To test for reducing sugars",
+      "To detect lipids"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 588,
+    "q": "The Millon's test specifically detects the presence of which amino acid?",
+    "opts": [
+      "Tryptophan",
+      "Phenylalanine",
+      "Tyrosine",
+      "Arginine"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 589,
+    "q": "Which test is used to detect the presence of uric acid in urine?",
+    "opts": [
+      "Benedict's test",
+      "Murexide test",
+      "Sudan III test",
+      "Ninhydrin test"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 590,
+    "q": "Which of the following biochemical tests is used to detect reducing sugars in urine?",
+    "opts": [
+      "Molisch test",
+      "Fehling's test",
+      "Millon's test",
+      "Sudan III test"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 591,
+    "q": "Positive Lead Acetate test indicates the presence of:",
+    "opts": [
+      "Glucose",
+      "Proteins",
+      "Hydrogen sulfide",
+      "Bile salts"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 592,
+    "q": "Which test is used for the detection of cholesterol?",
+    "opts": [
+      "Liebermann-Burchard test",
+      "Benedict's test",
+      "Xanthoproteic test",
+      "Ninhydrin test"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 593,
+    "q": "The reagent used in the Ortho-toluidine test for glucose is:",
+    "opts": [
+      "Ortho-toluidine and acetic acid",
+      "Benedict's reagent",
+      "Fehling's solution",
+      "Copper sulfate"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 594,
+    "q": "The color change observed in the Xanthoproteic test is:",
+    "opts": [
+      "Blue",
+      "Red",
+      "Yellow",
+      "Green"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 595,
+    "q": "Which test is used to differentiate pentoses from hexoses?",
+    "opts": [
+      "Iodine test",
+      "Seliwanoff's test",
+      "Bial's test",
+      "Biuret test"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 596,
+    "q": "The Sudan III test is used to identify:",
+    "opts": [
+      "Proteins",
+      "Carbohydrates",
+      "Lipids",
+      "Nucleic acids"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 597,
+    "q": "Reddish-brown ring at the interface of two liquids in Molisch's test indicates the presence of:",
+    "opts": [
+      "Proteins",
+      "Lipids",
+      "Carbohydrates",
+      "Nucleic acids"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 598,
+    "q": "What is the confirmatory test for bilirubin in urine?",
+    "opts": [
+      "Rothera's test",
+      "Fouchet's test",
+      "Gmelin's test",
+      "Millon's test"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 599,
+    "q": "Which of the following is a primary function of the liver in metabolism?",
+    "opts": [
+      "Protein digestion",
+      "Glucose homeostasis",
+      "Red blood cell production",
+      "Oxygen transport"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 600,
+    "q": "The CAMP test is used to identify which bacterial species?",
+    "opts": [
+      "Streptococcus pyogenes",
+      "Streptococcus agalactiae",
+      "Staphylococcus aureus",
+      "Escherichia coli"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 601,
+    "q": "Which hemoglobin type is predominant in adults?",
+    "opts": [
+      "Hb A",
+      "Hb F",
+      "Hb S",
+      "Hb C"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 602,
+    "q": "Prolonged prothrombin time (PT) suggests a deficiency in which pathway?",
+    "opts": [
+      "Intrinsic pathway",
+      "Extrinsic pathway",
+      "Common pathway",
+      "Fibrinolysis pathway"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 603,
+    "q": "Which stain is used for reticulocyte count?",
+    "opts": [
+      "Leishman stain",
+      "Wright stain",
+      "Supravital stain",
+      "Gram stain"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 604,
+    "q": "Hemophilia A is due to the deficiency of:",
+    "opts": [
+      "Factor VIII",
+      "Factor IX",
+      "Factor X",
+      "Factor XII"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 605,
+    "q": "Which enzyme is most specific for diagnosing liver disease?",
+    "opts": [
+      "Alanine aminotransferase (ALT)",
+      "Creatine kinase (CK)",
+      "Alkaline phosphatase (ALP)",
+      "Lactate dehydrogenase (LDH)"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 606,
+    "q": "Bilirubin is a breakdown product of:",
+    "opts": [
+      "Carbohydrates",
+      "Proteins",
+      "Hemoglobin",
+      "Lipids"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 607,
+    "q": "Which of the following electrolytes is the major extracellular cation?",
+    "opts": [
+      "Potassium (K⁺)",
+      "Sodium (Na⁺)",
+      "Calcium (Ca²⁺)",
+      "Magnesium (Mg²⁺)"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 608,
+    "q": "Urea is primarily excreted through which organ?",
+    "opts": [
+      "Liver",
+      "Kidney",
+      "Lungs",
+      "Spleen"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 609,
+    "q": "The infective stage of Plasmodium species in humans is:",
+    "opts": [
+      "Merozoite",
+      "Sporozoite",
+      "Trophozoite",
+      "Gametocyte"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 610,
+    "q": "The diagnostic stage of Entamoeba histolytica in stool is:",
+    "opts": [
+      "Cyst",
+      "Trophozoite",
+      "Schizont",
+      "Oocyst"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 611,
+    "q": "The vector for Leishmania species is:",
+    "opts": [
+      "Anopheles mosquito",
+      "Tsetse fly",
+      "Sandfly",
+      "Blackfly"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 612,
+    "q": "Elephantiasis is caused by:",
+    "opts": [
+      "Plasmodium falciparum",
+      "Wuchereria bancrofti",
+      "Entamoeba histolytica",
+      "Taenia saginata"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 613,
+    "q": "Which parasitic infection is diagnosed using the Scotch tape test?",
+    "opts": [
+      "Trichuris trichiura",
+      "Enterobius vermicularis",
+      "Ascaris lumbricoides",
+      "Necator americanus"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 614,
+    "q": "Which fixative is commonly used for light microscopy in histopathology?",
+    "opts": [
+      "Bouin's fluid",
+      "Formalin",
+      "Glutaraldehyde",
+      "Acetone"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 615,
+    "q": "The Hematoxylin and Eosin (H&E) stain is primarily used to differentiate:",
+    "opts": [
+      "Gram-positive and Gram-negative bacteria",
+      "Acid-fast and non-acid-fast bacteria",
+      "Nucleus and cytoplasm in tissues",
+      "Fungi and bacteria"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 616,
+    "q": "Which of the following is NOT a component of paraffin embedding in histology?",
+    "opts": [
+      "Dehydration",
+      "Clearing",
+      "Sectioning",
+      "Gram staining"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 617,
+    "q": "Pap smear is a cytological technique used to detect:",
+    "opts": [
+      "Tuberculosis",
+      "Cervical cancer",
+      "Hepatitis",
+      "Malaria"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 618,
+    "q": "The most frequent cause of urinary tract infections (UTIs) is:",
+    "opts": [
+      "Staphylococcus aureus",
+      "Klebsiella pneumoniae",
+      "Escherichia coli",
+      "Pseudomonas aeruginosa"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 619,
+    "q": "Chocolate agar is used for the isolation of:",
+    "opts": [
+      "Mycobacterium tuberculosis",
+      "Neisseria gonorrhoeae and Haemophilus influenzae",
+      "Escherichia coli",
+      "Streptococcus pyogenes"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 620,
+    "q": "Bacterial endospores are highly resistant to heat and chemicals. Which staining technique is used to identify them?",
+    "opts": [
+      "Gram stain",
+      "Ziehl-Neelsen stain",
+      "Schaeffer-Fulton stain",
+      "Giemsa stain"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 621,
+    "q": "Loeffler's serum medium is used for the cultivation of:",
+    "opts": [
+      "Corynebacterium diphtheriae",
+      "Mycobacterium tuberculosis",
+      "Salmonella typhi",
+      "Vibrio cholerae"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 622,
+    "q": "Which of the following is a microcytic hypochromic anemia?",
+    "opts": [
+      "Iron deficiency anemia",
+      "Sickle cell anemia",
+      "Aplastic anemia",
+      "Pernicious anemia"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 623,
+    "q": "Basophilic stippling of red blood cells is commonly seen in:",
+    "opts": [
+      "Malaria",
+      "Lead poisoning",
+      "Iron deficiency anemia",
+      "Megaloblastic anemia"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 624,
+    "q": "Which blood disorder is diagnosed using the sickling test?",
+    "opts": [
+      "Leukemia",
+      "Thalassemia",
+      "Sickle cell disease",
+      "Hemophilia"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 625,
+    "q": "Hemoglobin electrophoresis is used to diagnose:",
+    "opts": [
+      "Hemophilia",
+      "Leukemia",
+      "Thalassemia",
+      "Vitamin B12 deficiency"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 626,
+    "q": "The normal platelet count in an adult is:",
+    "opts": [
+      "10,000 – 50,000 /mm³",
+      "150,000 – 450,000 /mm³",
+      "1,000,000 – 2,000,000 /mm³",
+      "500,000 – 1,000,000 /mm³"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 627,
+    "q": "The normal serum sodium (Na⁺) level in an adult is:",
+    "opts": [
+      "100 – 130 mEq/L",
+      "135 – 145 mEq/L",
+      "150 – 170 mEq/L",
+      "180 – 200 mEq/L"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 628,
+    "q": "The normal serum creatinine level in an adult is:",
+    "opts": [
+      "0.6 – 1.2 mg/dL",
+      "2 – 5 mg/dL",
+      "10 – 15 mg/dL",
+      "20 – 25 mg/dL"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 629,
+    "q": "The Rh factor is primarily associated with which antigen?",
+    "opts": [
+      "D antigen",
+      "A antigen",
+      "B antigen",
+      "O antigen"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 630,
+    "q": "Which of the following blood components is used for patients with hemophilia?",
+    "opts": [
+      "Whole blood",
+      "Fresh frozen plasma",
+      "Platelet concentrate",
+      "Cryoprecipitate"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 631,
+    "q": "HLA typing is important in:",
+    "opts": [
+      "Blood transfusion",
+      "Organ transplantation",
+      "Liver function tests",
+      "Urine analysis"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 632,
+    "q": "The direct Coombs test detects:",
+    "opts": [
+      "Free antibodies in serum",
+      "Antibodies attached to RBCs",
+      "Complement activation",
+      "ABO blood group"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 633,
+    "q": "Patient with blood group AB+ can receive blood from:",
+    "opts": [
+      "Only AB+",
+      "Only O+ and AB+",
+      "All blood groups",
+      "Only A+ and B+"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 634,
+    "q": "Which of the following is the most common type of urinary cast seen in normal individuals?",
+    "opts": [
+      "Granular cast",
+      "Hyaline cast",
+      "Waxy cast",
+      "Red blood cell cast"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 635,
+    "q": "The presence of red blood cell (RBC) casts in urine is most suggestive of:",
+    "opts": [
+      "Nephrotic syndrome",
+      "Acute glomerulonephritis",
+      "Urinary tract infection",
+      "Diabetes mellitus"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 636,
+    "q": "Which of the following crystals are commonly found in acidic urine?",
+    "opts": [
+      "Calcium oxalate",
+      "Triple phosphate",
+      "Ammonium biurate",
+      "Calcium carbonate"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 637,
+    "q": "Fatty casts in urine are most commonly associated with:",
+    "opts": [
+      "Chronic pyelonephritis",
+      "Nephrotic syndrome",
+      "Diabetes insipidus",
+      "Renal tubular acidosis"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 638,
+    "q": "Which of the following urinary elements is birefringent under polarized light?",
+    "opts": [
+      "Red blood cells",
+      "Waxy casts",
+      "Fat droplets",
+      "Bacteria"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 639,
+    "q": "White blood cell casts in urine are most indicative of:",
+    "opts": [
+      "Acute tubular necrosis",
+      "Pyelonephritis",
+      "Glomerulonephritis",
+      "Nephrotic syndrome"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 640,
+    "q": "Which of the following is NOT a normal urine sediment component?",
+    "opts": [
+      "Squamous epithelial cells",
+      "Transitional epithelial cells",
+      "Waxy casts",
+      "Amorphous urates"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 641,
+    "q": "\"Maltese cross\" appearance under polarized light in urine is characteristic of:",
+    "opts": [
+      "Uric acid crystals",
+      "Cholesterol crystals",
+      "Cystine crystals",
+      "Calcium phosphate crystals"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 642,
+    "q": "The presence of cystine crystals in urine is indicative of:",
+    "opts": [
+      "Gout",
+      "Cystinuria",
+      "Nephrotic syndrome",
+      "Chronic kidney disease"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 643,
+    "q": "The best stain for detecting eosinophils in urine is:",
+    "opts": [
+      "Gram stain",
+      "Wright stain",
+      "Prussian blue stain",
+      "Sudan III stain"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 644,
+    "q": "Which of the following crystals appear as \"coffin-lid\" shaped under the microscope?",
+    "opts": [
+      "Calcium oxalate",
+      "Uric acid",
+      "Triple phosphate",
+      "Cystine"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 645,
+    "q": "Waxy casts are seen in:",
+    "opts": [
+      "Acute pyelonephritis",
+      "Chronic renal failure",
+      "Urinary tract infection",
+      "Normal urine"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 646,
+    "q": "Which of the following crystals are hexagonal and found in acidic urine?",
+    "opts": [
+      "Cystine",
+      "Uric acid",
+      "Calcium oxalate",
+      "Ammonium biurate"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 647,
+    "q": "Which of the following is considered an abnormal urinary cast?",
+    "opts": [
+      "Hyaline cast",
+      "Granular cast",
+      "Waxy cast",
+      "None of the above"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 648,
+    "q": "The presence of dysmorphic red blood cells in urine suggests:",
+    "opts": [
+      "Contamination from menstruation",
+      "Glomerular disease",
+      "Urinary tract infection",
+      "Nephrotic syndrome"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 649,
+    "q": "Urine sediment findings in nephrotic syndrome typically include:",
+    "opts": [
+      "Red blood cell casts",
+      "White blood cell casts",
+      "Oval fat bodies",
+      "Bacteria"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 650,
+    "q": "Which of the following bacteria is most commonly associated with struvite crystals in urine?",
+    "opts": [
+      "Escherichia coli",
+      "Staphylococcus saprophyticus",
+      "Proteus mirabilis",
+      "Klebsiella pneumoniae"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 651,
+    "q": "Which of the following urinary findings is characteristic of a urinary tract infection (UTI)?",
+    "opts": [
+      "Waxy casts and oval fat bodies",
+      "Dysmorphic red blood cells",
+      "White blood cell casts and bacteriuria",
+      "Broad casts and renal tubular epithelial cells"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 652,
+    "q": "Which type of urine sediment is most commonly associated with urinary tract infections (UTIs)?",
+    "opts": [
+      "Hyaline casts",
+      "Epithelial cells",
+      "White blood cell (WBC) casts",
+      "Red blood cell (RBC) casts"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 653,
+    "q": "Which of the following urine crystals is considered abnormal and suggests a metabolic disorder?",
+    "opts": [
+      "Uric acid",
+      "Cystine",
+      "Calcium oxalate",
+      "Triple phosphate"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 654,
+    "q": "The presence of red blood cell (RBC) casts in urine sediment is most indicative of:",
+    "opts": [
+      "Acute pyelonephritis",
+      "Nephrotic syndrome",
+      "Glomerulonephritis",
+      "Interstitial nephritis"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 655,
+    "q": "Which of the following urine deposits is composed of Tamm-Horsfall protein?",
+    "opts": [
+      "Hyaline casts",
+      "WBC casts",
+      "Fatty casts",
+      "Granular casts"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 656,
+    "q": "Ammonium biurate crystals in urine are most commonly associated with:",
+    "opts": [
+      "Alkaline urine",
+      "Acidic urine",
+      "Normal urine",
+      "Bacterial contamination"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 657,
+    "q": "What type of urine sediment is associated with severe liver disease and appears as fine, needle-like crystals?",
+    "opts": [
+      "Uric acid",
+      "Tyrosine",
+      "Calcium oxalate",
+      "Triple phosphate"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 658,
+    "q": "Which urine deposit is seen in nephrotic syndrome and appears as \"Maltese cross\" under polarized light?",
+    "opts": [
+      "Waxy cast",
+      "Fatty cast",
+      "RBC cast",
+      "Granular cast"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 659,
+    "q": "What is the primary source of agar used in microbiology?",
+    "opts": [
+      "Bacteria",
+      "Algae",
+      "Fungi",
+      "Protozoa"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 660,
+    "q": "Which type of algae is agar derived from?",
+    "opts": [
+      "Green algae",
+      "Brown algae",
+      "Red algae",
+      "Blue-green algae"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 661,
+    "q": "Agar is commonly used in microbiology as a:",
+    "opts": [
+      "Nutrient source",
+      "Solidifying agent",
+      "Staining agent",
+      "Antibiotic"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 662,
+    "q": "What temperature does agar solidify after melting?",
+    "opts": [
+      "30–35°C",
+      "40–45°C",
+      "50–55°C",
+      "60–65°C"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 663,
+    "q": "Which of the following media contains agar?",
+    "opts": [
+      "Nutrient broth",
+      "Blood agar",
+      "MacConkey broth",
+      "Robertson's cooked meat medium"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 664,
+    "q": "What is the principle of the Gram stain?",
+    "opts": [
+      "Acid-fastness",
+      "Affinity for lipids",
+      "Differences in cell wall composition",
+      "Binding to carbohydrates"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 665,
+    "q": "Which staining technique is commonly used to detect Helicobacter pylori in gastric biopsy specimens?",
+    "opts": [
+      "Gram stain",
+      "Giemsa stain",
+      "PAS stain",
+      "H&E stain"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 666,
+    "q": "Reticulin fibers are demonstrated using which stain?",
+    "opts": [
+      "Masson's Trichrome",
+      "Reticulin Silver stain",
+      "Oil Red O",
+      "Sudan Black"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 667,
+    "q": "What is the main purpose of special stains in histopathology?",
+    "opts": [
+      "To improve tissue contrast",
+      "To differentiate specific tissue components",
+      "To increase tissue thickness",
+      "To make slides permanent"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 668,
+    "q": "Which anticoagulant is commonly used for PCV determination?",
+    "opts": [
+      "Sodium citrate",
+      "Heparin",
+      "EDTA",
+      "No anticoagulant is needed"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 669,
+    "q": "Which stain is used to differentiate collagen and muscle fibers?",
+    "opts": [
+      "Hematoxylin and Eosin (H&E)",
+      "Masson's Trichrome",
+      "Giemsa",
+      "Wright's stain"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 670,
+    "q": "Which stain is used for demonstrating iron deposits in tissues?",
+    "opts": [
+      "PAS stain",
+      "Perl's Prussian Blue",
+      "Oil Red O",
+      "Congo Red"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 671,
+    "q": "Which of the following stains is used to identify fungi in tissue sections?",
+    "opts": [
+      "Periodic Acid-Schiff (PAS)",
+      "Gram stain",
+      "Methylene Blue",
+      "Sudan Black"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 672,
+    "q": "Which staining technique is used to detect lipids in frozen tissue sections?",
+    "opts": [
+      "Masson's Trichrome",
+      "Oil Red O",
+      "Ziehl-Neelsen",
+      "Giemsa"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 673,
+    "q": "What is the primary fixative used before staining in histopathology?",
+    "opts": [
+      "Acetone",
+      "Ethanol",
+      "Formalin",
+      "Xylene"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 674,
+    "q": "What is the main function of eosin in H&E staining?",
+    "opts": [
+      "Stains nuclei blue",
+      "Stains cytoplasm and extracellular components pink",
+      "Identifies carbohydrates",
+      "Detects amyloid deposits"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 675,
+    "q": "Which stain is used to detect elastic fibers in tissue sections?",
+    "opts": [
+      "Masson's Trichrome",
+      "Verhoeff-van Gieson (VVG)",
+      "Oil Red O",
+      "Giemsa"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 676,
+    "q": "What is the primary staining method for identifying bone and cartilage in histological sections?",
+    "opts": [
+      "PAS",
+      "Alcian Blue",
+      "Van Gieson Stain",
+      "Toluidine Blue"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 677,
+    "q": "The principle of the PAS stain involves detecting which type of cellular component?",
+    "opts": [
+      "Proteins",
+      "Lipids",
+      "Polysaccharides",
+      "Nucleic acids"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 678,
+    "q": "Which of the following anticoagulants is most commonly used for blood donation?",
+    "opts": [
+      "Heparin",
+      "Sodium Citrate",
+      "EDTA",
+      "CPDA-1"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 679,
+    "q": "What is the main function of citrate in CPDA-1 anticoagulant?",
+    "opts": [
+      "Prevents bacterial growth",
+      "Acts as a preservative",
+      "Chelates calcium to prevent clotting",
+      "Provides energy to red blood cells"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 680,
+    "q": "How long can whole blood be stored at 1–6°C when collected in CPDA-1?",
+    "opts": [
+      "7 days",
+      "14 days",
+      "21 days",
+      "35 days"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 681,
+    "q": "What is the full form of CPDA-1?",
+    "opts": [
+      "Citrate Phosphate Dextrose Adenosine",
+      "Citrate Potassium Dextrose Adenine",
+      "Calcium Phosphate Dextrose Adenosine",
+      "Citrate Phosphate Dextrose Adenine"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 682,
+    "q": "Which anticoagulant is used for plasma collection but not for whole blood storage?",
+    "opts": [
+      "CPDA-1",
+      "ACD",
+      "Sodium Citrate",
+      "Heparin"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 683,
+    "q": "What is the primary role of adenine in CPDA-1 anticoagulant?",
+    "opts": [
+      "Prevents bacterial contamination",
+      "Maintains platelet viability",
+      "Provides ATP for red blood cell metabolism",
+      "Chelates calcium"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 684,
+    "q": "The Acid Citrate Dextrose (ACD) is primarily used for which of the following?",
+    "opts": [
+      "Long-term blood storage",
+      "Platelet storage",
+      "Short-term blood storage and apheresis",
+      "Coagulation studies"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 685,
+    "q": "What is the shelf life of whole blood stored in CPD (Citrate Phosphate Dextrose)?",
+    "opts": [
+      "21 days",
+      "28 days",
+      "35 days",
+      "42 days"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 686,
+    "q": "What is the main reason EDTA is not used for blood bank anticoagulation?",
+    "opts": [
+      "It lyses red blood cells",
+      "It causes clotting",
+      "It depletes glucose too quickly",
+      "It is too expensive"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 687,
+    "q": "Which of the following anticoagulants is used for blood gas analysis?",
+    "opts": [
+      "Heparin",
+      "CPDA-1",
+      "ACD",
+      "Sodium Citrate"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 688,
+    "q": "Which component of CPDA-1 helps maintain pH stability in stored blood?",
+    "opts": [
+      "Citrate",
+      "Phosphate",
+      "Adenine",
+      "Dextrose"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 689,
+    "q": "What is the primary function of dextrose in CPDA-1?",
+    "opts": [
+      "Provides energy for leukocytes",
+      "Prevents bacterial contamination",
+      "Serves as an energy source for RBCs",
+      "Acts as an anticoagulant"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 690,
+    "q": "Which of the following anticoagulants is used in plateletpheresis procedures?",
+    "opts": [
+      "CPDA-1",
+      "EDTA",
+      "Acid Citrate Dextrose (ACD)",
+      "Heparin"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 691,
+    "q": "Which of the following is NOT a function of anticoagulants used in blood banking?",
+    "opts": [
+      "Preventing clot formation",
+      "Providing nutrients to RBCs",
+      "Killing bacteria",
+      "Maintaining blood pH"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 692,
+    "q": "What is the main advantage of using CPDA-1 over ACD in blood storage?",
+    "opts": [
+      "CPDA-1 supports longer storage time",
+      "CPDA-1 prevents platelet aggregation",
+      "CPDA-1 improves coagulation factor preservation",
+      "CPDA-1 is better for plasma separation"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 693,
+    "q": "Which of the following anticoagulants is used for coagulation studies in laboratory testing?",
+    "opts": [
+      "CPDA-1",
+      "Heparin",
+      "Sodium Citrate",
+      "EDTA"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 694,
+    "q": "Blood collected in ACD can be stored for how many days?",
+    "opts": [
+      "14 days",
+      "21 days",
+      "35 days",
+      "42 days"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 695,
+    "q": "What is the ideal temperature for storing whole blood in CPDA-1?",
+    "opts": [
+      "-20°C",
+      "1–6°C",
+      "22°C",
+      "37°C"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 696,
+    "q": "What is the purpose of incubating a plate at a specific temperature?",
+    "opts": [
+      "To promote bacterial growth",
+      "To inhibit bacterial growth",
+      "To select for specific bacteria",
+      "To differentiate between bacteria"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 697,
+    "q": "What does alpha-hemolysis on a blood agar plate indicate?",
+    "opts": [
+      "Complete breakdown of red blood cells",
+      "Partial breakdown of red blood cells",
+      "No breakdown of red blood cells",
+      "Inhibition of bacterial growth"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 698,
+    "q": "What is the purpose of using a sterile loop to streak a plate?",
+    "opts": [
+      "To spread the bacteria evenly",
+      "To create a bacterial lawn",
+      "To prevent contamination",
+      "To isolate individual bacteria"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 699,
+    "q": "What does a colony morphology describe?",
+    "opts": [
+      "The arrangement of bacteria in a colony",
+      "The size, shape, and color of a colony",
+      "The type of bacteria present in a colony",
+      "The rate of growth of a colony"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 700,
+    "q": "What type of plate is used to identify bacteria based on their ability to ferment certain sugars?",
+    "opts": [
+      "Selective plate",
+      "Differential plate",
+      "Nutrient agar plate",
+      "MacConkey agar plate"
+    ],
+    "a": 3
+  },
+  {
+    "orig_num": 701,
+    "q": "What does beta-hemolysis on a blood agar plate indicate?",
+    "opts": [
+      "Complete breakdown of red blood cells",
+      "Partial breakdown of red blood cells",
+      "No breakdown of red blood cells",
+      "Inhibition of bacterial growth"
+    ],
+    "a": 0
+  },
+  {
+    "orig_num": 702,
+    "q": "What is the purpose of incubating a plate upside down?",
+    "opts": [
+      "To prevent contamination",
+      "To promote bacterial growth",
+      "To prevent moisture from accumulating",
+      "To reduce CO2 levels"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 703,
+    "q": "What type of plate is used to isolate and count bacteria?",
+    "opts": [
+      "Selective plate",
+      "Differential plate",
+      "Nutrient agar plate",
+      "Blood agar plate"
+    ],
+    "a": 2
+  },
+  {
+    "orig_num": 704,
+    "q": "What is the purpose of streaking a plate in microbiology?",
+    "opts": [
+      "To mix the bacteria evenly",
+      "To separate individual bacteria for isolation",
+      "To create a bacterial lawn",
+      "To kill the bacteria"
+    ],
+    "a": 1
+  },
+  {
+    "orig_num": 705,
+    "q": "The immunoglobulin that cannot cross the placenta is:",
+    "opts": [
+      "IgA",
+      "IgG",
+      "IgM",
+      "IgE"
+    ],
+    "a": 2
+  }
+];
+
+
+// Flagged items: questions that lacked clear 4 options or correct answer during parsing
+const FLAGGED = QUESTION_POOL.filter(q=>q.opts.length!==4 || q.a===null).map(q=>q.id);
+
+// ===== SELECT 100 RANDOM QUESTIONS PER ATTEMPT with subject balancing =====
+function pickRandomQuestions(){
+  const bySubject = {};
+  QUESTION_POOL.forEach(q=>{
+    bySubject[q.subject] = bySubject[q.subject]||[]; bySubject[q.subject].push(q);
+  });
+  // attempt to pick proportionally from main 4 subjects; if fewer available, just fill
+  const subjects = ['Haematology','Microbiology','Chemical Pathology','Histopathology','Cytology'];
+  let selected = [];
+  // first ensure at least 10 from each major subject if available
+  subjects.forEach(s=>{
+    const pool = bySubject[s]||[];
+    const take = Math.min(10, pool.length);
+    for(let i=0;i<take;i++){
+      const idx = Math.floor(Math.random()*pool.length);
+      selected.push(pool.splice(idx,1)[0]);
+    }
+  });
+  // fill remaining up to 100 from entire pool
+  let remainingPool = [].concat(...Object.values(bySubject));
+  // remove already selected ids
+  const selIds = new Set(selected.map(q=>q.id));
+  remainingPool = remainingPool.filter(q=>!selIds.has(q.id));
+  while(selected.length<100 && remainingPool.length>0){
+    const idx = Math.floor(Math.random()*remainingPool.length);
+    selected.push(remainingPool.splice(idx,1)[0]);
+  }
+  // if still fewer than 100 (due to small pool), duplicate random picks
+  while(selected.length<100){
+    selected.push(selected[Math.floor(Math.random()*selected.length)]);
+  }
+  // shuffle
+  for(let i=selected.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1)); [selected[i],selected[j]]=[selected[j],selected[i]];
+  }
+  return selected;
+}
+
+// ===== application state =====
+let state = {
+  questions: pickRandomQuestions(),
+  current: 0,
+  answers: Array(100).fill(null),
+  marked: new Set(),
+  timeLimitSec: 30*60,
+  timerId: null,
+  timeLeft: 30*60
+};
+
+// UI helpers
+const totalQsEl = document.getElementById('totalQs');
+const timeLimitEl = document.getElementById('timeLimit');
+const timerEl = document.getElementById('timer');
+const qarea = document.getElementById('qarea');
+const navigatorEl = document.getElementById('navigator');
+const resultsEl = document.getElementById('results');
+
+function formatTime(s){
+  const m = Math.floor(s/60).toString().padStart(2,'0');
+  const sec = (s%60).toString().padStart(2,'0');
+  return `${m}:${sec}`;
+}
+
+function renderNavigator(){
+  navigatorEl.innerHTML = '';
+  state.questions.forEach((q, idx)=>{
+    const btn = document.createElement('button');
+    btn.textContent = idx+1;
+    btn.className = state.answers[idx]===null? 'ghost': '';
+    if(state.marked.has(idx)) btn.style.border = '2px dashed var(--accent)';
+    btn.onclick = ()=>{ state.current = idx; renderQuestion(); };
+    navigatorEl.appendChild(btn);
+  });
+}
+
+function renderQuestion(){
+  const q = state.questions[state.current];
+  qarea.innerHTML = '';
+  const div = document.createElement('div');
+  const qtext = document.createElement('div');
+  qtext.className='qtext';
+  qtext.textContent = `Q${state.current+1}. (${q.subject || 'General'}) ${q.q.replace(/^\s*\d+\)\s*/, '')}`;
+  div.appendChild(qtext);
+  const opts = document.createElement('div'); opts.className='opts';
+  q.opts.forEach((o,i)=>{
+    const opt = document.createElement('div'); opt.className='opt'; opt.textContent = String.fromCharCode(65+i)+'. '+o;
+    if(state.answers[state.current]===i) opt.classList.add('selected');
+    opt.onclick = ()=>{ state.answers[state.current]=i; renderQuestion(); renderNavigator(); };
+    opts.appendChild(opt);
+  });
+  div.appendChild(opts);
+  const small = document.createElement('div'); small.className='small'; small.textContent = `Question ${state.current+1} of ${state.questions.length}`;
+  div.appendChild(small);
+  qarea.appendChild(div);
+}
+
+function prev(){ if(state.current>0){ state.current--; renderQuestion(); } }
+function next(){ if(state.current<state.questions.length-1){ state.current++; renderQuestion(); } }
+
+// Timer
+function startTimer(){
+  timerEl.textContent = formatTime(state.timeLeft);
+  state.timerId = setInterval(()=>{
+    state.timeLeft--; timerEl.textContent = formatTime(state.timeLeft);
+    if(state.timeLeft<=0){ clearInterval(state.timerId); autoSubmit(); }
+  },1000);
+}
+
+function autoSubmit(){ alert('Time is up — auto-submitting'); grade(); }
+
+function grade(){
+  clearInterval(state.timerId);
+  const total = state.questions.length;
+  let correct = 0;
+  const details = [];
+  state.questions.forEach((q, idx)=>{
+    const chosen = state.answers[idx];
+    const isCorrect = chosen===q.a;
+    if(isCorrect) correct++;
+    details.push({num: idx+1, question:q.q, chosen: chosen==null?null:String.fromCharCode(65+chosen), correct:String.fromCharCode(65+q.a), isCorrect});
+  });
+  const percent = Math.round((correct/total)*100);
+  resultsEl.style.display = 'block';
+  resultsEl.innerHTML = `<div class="card"><h3>Results</h3>
+    <p class="small">Score: <strong>${correct}/${total}</strong> (${percent}%)</p>
+    <p class="small">Time used: ${formatTime(state.timeLimitSec - state.timeLeft)}</p>
+    <div style="margin-top:8px">
+      <button id="reviewBtn" class="ghost">Review Answers</button>
+      <button id="restartBtn" class="ghost" style="margin-left:8px">Restart</button>
+    </div>
+  </div>`;
+  // attach handlers
+  document.getElementById('reviewBtn').onclick = ()=>{ showReview(state.answers); };
+  document.getElementById('restartBtn').onclick = ()=>{ location.reload(); };
+}
+
+// export CSV
+function exportCSV(){
+  const rows = [['Q#','Question','Your answer','Correct','Result']];
+  state.questions.forEach((q,idx)=>{
+    const chosen = state.answers[idx]==null? '': String.fromCharCode(65+state.answers[idx]);
+    const corr = String.fromCharCode(65+q.a);
+    rows.push([idx+1, q.q.replace(/\n/g,' '), chosen, corr, chosen===corr? 'Correct':'Incorrect']);
+  });
+  const csv = rows.map(r=>r.map(cell=>`"${String(cell).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv],{type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download='tianna_mock_results.csv'; a.click(); URL.revokeObjectURL(url);
+}
+
+// wire buttons
+document.getElementById('prevBtn').onclick = prev;
+document.getElementById('nextBtn').onclick = next;
+document.getElementById('markBtn').onclick = ()=>{ state.marked.has(state.current)? state.marked.delete(state.current): state.marked.add(state.current); renderNavigator(); };
+document.getElementById('submitBtn').onclick = ()=>{ if(confirm('Submit exam and grade now?')) grade(); };
+document.getElementById('exportReport').onclick = exportCSV;
+
+// init
+
+// ===== Shuffle options (keep 'All of the above'/'None of the above' last) =====
+function shuffleOptions(q){
+  const correctOpt = q.opts[q.a];
+  let opts = [...q.opts];
+  const special = [];
+  opts = opts.filter(o=>{ if(/all of the above|none of the above/i.test(o)){ special.push(o); return false; } return true; });
+  for(let i=opts.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [opts[i],opts[j]]=[opts[j],opts[i]]; }
+  if(special.length>0) opts.push(...special);
+  q.opts = opts;
+  q.a = q.opts.indexOf(correctOpt);
+  if(q.a === -1) q.a = 0;
+}
+
+(function init(){
+  totalQsEl.textContent = state.questions.length;
+  timeLimitEl.textContent = formatTime(state.timeLimitSec);
+  state.questions.forEach(shuffleOptions);
+  renderNavigator(); renderQuestion(); startTimer();
+  if(FLAGGED.length>0){
+    console.warn('FLAGGED QUESTIONS (please review after running):', FLAGGED);
+    alert('Note: '+FLAGGED.length+' questions were flagged during parsing for manual review. Check console for IDs.');
+  }
+})();
+
+function showReview(userAnswers){
+  const container = document.getElementById("results");
+  container.innerHTML = "<h2>Review</h2>";
+  container.style.display = "block";
+
+  // Use the displayed/shuffled questions (state.questions) so indices match user answers
+  state.questions.forEach((q,i)=>{
+    const d = document.createElement("div");
+    d.style.borderTop="1px solid #eee";
+    d.style.padding="8px 0";
+
+    const qn = document.createElement("div");
+    qn.innerHTML = `<strong>Q${i+1}.</strong> ${q.q.replace(/^\s*\d+\)\s*/,'')}`;
+    d.appendChild(qn);
+
+    q.opts.forEach((opt,idx)=>{
+      const p = document.createElement("div");
+      p.textContent = String.fromCharCode(65+idx)+". "+opt;
+      if(idx===q.a) p.classList.add("review-correct");
+      if(userAnswers[i]===idx && idx!==q.a) p.classList.add("review-wrong");
+      d.appendChild(p);
+    });
+
+    container.appendChild(d);
+  });
+}
+
+</script>
+</body>
+</html>
